@@ -83,12 +83,15 @@ class _OfflineOracleForecaster:
         return mixed
 
 
-def run_episode(config, episode, controller, terminal_value_per_kwh=DEFAULT_TERMINAL_VALUE):
+def run_episode(config, episode, controller, terminal_value_per_kwh=DEFAULT_TERMINAL_VALUE,
+                initial_previous=None):
     """Run one policy on truth while passing it only a filtered decision view."""
     simulation_start = perf_counter()
     env = BatteryEnv(config, episode)
     current, soc = env.reset()
-    previous = None
+    previous = initial_previous
+    if previous is not None and previous.time + timedelta(hours=config.dt) != current.time:
+        raise ValueError("Initial completed observation is not adjacent to episode")
     rows = []
     totals = {key: 0.0 for key in ("import_kwh", "export_kwh", "curtailed_kwh",
                                    "import_cost", "export_revenue", "wear", "reward")}
@@ -96,7 +99,7 @@ def run_episode(config, episode, controller, terminal_value_per_kwh=DEFAULT_TERM
     import_charging = import_hold = import_discharge = 0.0
     import_due_to_charging = import_at_reserve = import_constrained = 0.0
     decision_times = []
-    min_soc = soc
+    min_soc = max_soc = soc
     for index in range(len(episode)):
         view = decision_view(current.time, soc, previous, config)
         decision_start = perf_counter()
@@ -124,6 +127,7 @@ def run_episode(config, episode, controller, terminal_value_per_kwh=DEFAULT_TERM
         if request < -1e-10 and executed_kw > request + 1e-10:
             import_constrained += imported
         min_soc = min(min_soc, info["soc"])
+        max_soc = max(max_soc, info["soc"])
         previous = current
         if done:
             break
@@ -139,6 +143,7 @@ def run_episode(config, episode, controller, terminal_value_per_kwh=DEFAULT_TERM
     totals["import_at_reserve_kwh"] = import_at_reserve
     totals["import_when_discharge_clipped_kwh"] = import_constrained
     totals["min_soc"] = min_soc
+    totals["max_soc"] = max_soc
     totals["final_soc"] = env.energy / config.capacity_kwh
     totals["adjusted_reward"] = (totals["reward"]
                                  + (env.energy - config.initial_soc * config.capacity_kwh)

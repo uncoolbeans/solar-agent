@@ -1,6 +1,6 @@
 # Historical input slice
 
-**Current expansion:** the January 2023–November 2025 train/validation cache and one-hour forecasting baseline are documented in [FORECASTING_RESULTS.md](FORECASTING_RESULTS.md). The section below records the earlier seven-day replay and January 2025 smoke test.
+**Current expansion:** the January 2023–November 2025 train/validation cache and one-hour forecasting baseline are documented in [FORECASTING_RESULTS.md](FORECASTING_RESULTS.md). The first offline 144-point forecast-to-MPC financial comparison has its [fixed design](FORECAST_MPC_EXPERIMENT_SPEC.md) and [results](FORECAST_MPC_RESULTS.md), separate from the forecasting leaderboards. The section below records the earlier seven-day replay and January 2025 smoke test.
 
 The offline replay covers **13–19 January 2025**, Sydney local time (AEDT): 2,016 five-minute intervals. Run `python -m solaralpha.historical_replay --plot-day 3` from the project root to compare both example tariffs and write four SVG plots. `python -m solaralpha.fetch_historical_sample` downloads the two source snapshots if they are absent.
 

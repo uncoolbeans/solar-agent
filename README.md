@@ -19,6 +19,7 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/horizon_sensitivity.py` | Offline all-oracle planning-horizon and runtime comparison |
 | `solaralpha/terminal_sensitivity.py`, `solaralpha/inspect_terminal_holds.py` | Offline terminal-value sweep and interval diagnostics |
 | `solaralpha/perfect_foresight.py`, `solaralpha/perfect_foresight_experiment.py` | Offline whole-episode MILP and six-policy comparison |
+| `solaralpha/forecast_mpc_experiment.py`, `solaralpha/forecast_mpc_report.py`, `solaralpha/forecast_mpc_plots.py` | Offline 144-point forecast-to-MPC financial comparison, report and plots |
 | `solaralpha/historical_pipeline.py`, `solaralpha/pipeline_diagnostics.py` | Resumable historical ingestion, validation, and development-week diagnostics |
 | `solaralpha/price_forecasting/` | Offline one-hour and ten-horizon price experiments, baselines, and plots |
 | `solaralpha/fetch_historical_sample.py` | Fetches the fixed historical input snapshots if absent |
@@ -171,6 +172,21 @@ python -m venv .venv
 The runner solves a mixed-integer linear program over all 2,016 recorded five-minute intervals for observed and capped prices. It allows continuous battery power, enforces the simulator's energy balance, efficiencies, limits, exclusive battery and grid directions, and forced-only solar curtailment. It includes discharge wear and the same **single** $0.20/kWh final-minus-initial battery energy adjustment used by evaluation. It replays the proposed actions through `BatteryEnv`, reports solver status, objective bound, gap, runtime, and replay error, and compares the six policies. Exact prior 12-hour $0.10 MPC results are reused only after input hashes are checked; they are recomputed if that optional checkpoint is absent. The rounded $0.20 reference is always recomputed. Results are saved to `data/derived/perfect_foresight_results.json`, with selected-day SVGs in `plots/`.
 
 The optimiser reads the complete replay and is not a deployable agent. These seven days are a development diagnostic, and the solar proxy, load, tariff, wear, and terminal value remain illustrative.
+
+## First forecast-driven MPC financial comparison
+
+The offline [fixed design](data/FORECAST_MPC_EXPERIMENT_SPEC.md) connects the saved 144-point forecasts to the unchanged 12-hour MPC. It evaluates three previously inspected July, September and November 2025 development days with ordinary, negative and spike price conditions. All five MPC price inputs use the same previous-completed-interval solar/load persistence, battery, illustrative spot-linked tariff, 0.25 kWh state bins and $0.20/kWh internal terminal value. Forecasts determine actions; only recorded interval conditions determine settlement. The 17-model and full-horizon forecasting leaderboards are unchanged. Run in the existing environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.forecast_mpc_experiment --smoke-only
+.\.venv\Scripts\python.exe -m solaralpha.forecast_mpc_experiment
+.\.venv\Scripts\python.exe -m solaralpha.forecast_mpc_report
+.\.venv\Scripts\python.exe -m solaralpha.forecast_mpc_plots
+```
+
+The full run checkpoints each day/scenario in `data/derived/forecast_mpc_v1/results.json`; rerunning resumes completed entries with the same fixed design. It also runs a genuine $1.10/kWh capped-price counterfactual with rebuilt historical price features and replanned actions. The [financial report](data/FORECAST_MPC_RESULTS.md) gives gross revenue, import expense, wear, net and terminal-adjusted profit, baseline differences, cycling, solar use, forecast errors, runtime and solver status. Six Matplotlib figures are in `plots/forecasting/forecast_mpc_v1/`.
+
+Across the three separate daily episodes, the tuning-selected hybrid earns **$30.64 adjusted** at recorded prices, below the decision-time threshold's **$33.11**. After capping the four extreme 26 November intervals and replanning, the threshold earns **$1.11 adjusted** while the best MPC price input, TCN, earns **−$0.10** in the three-day sum. On the ordinary and negative-price days, no forecast-driven MPC beats decision-time self-consumption. The spike-day revenues therefore cannot establish ordinary-market profitability. These figures are modeled cash flows and terminal adjustments, not the user's electricity bill or independent test results. No held-out summer data, AEMO predispatch, reactive override or hardware was used.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 
