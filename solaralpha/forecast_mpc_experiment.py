@@ -211,14 +211,15 @@ class PriceForecastProvider:
         response = self.predictions.get(t)
         expected = tuple(t + timedelta(minutes=5 * i) for i in range(horizon))
         if (response is None or not response.input_valid or response.unit != "AUD/kWh" or
-                response.decision_start_utc != t or response.target_interval_starts_utc != expected or
-                len(response.predicted_wholesale_aud_per_kwh) != horizon or
+                response.decision_start_utc != t or response.target_interval_starts_utc[:horizon] != expected or
+                len(response.predicted_wholesale_aud_per_kwh) < horizon or
                 not all(np.isfinite(v) for v in response.predicted_wholesale_aud_per_kwh)):
             self.fallbacks += 1
             return baseline
         return [replace(prior, buy_price=self.tariff.prices(spot)[0],
                         sell_price=self.tariff.prices(spot)[1])
-                for prior, spot in zip(baseline, response.predicted_wholesale_aud_per_kwh)]
+                for prior, spot in zip(baseline,
+                                       response.predicted_wholesale_aud_per_kwh[:horizon])]
 
 
 def evening_schedule(view, config):
