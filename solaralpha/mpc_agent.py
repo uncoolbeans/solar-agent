@@ -25,17 +25,22 @@ DEFAULT_TERMINAL_VALUE = 0.20  # AUD per future discharged AC kWh
 def forecast_action(view, config, forecaster: ForecastProvider,
                     horizon=DEFAULT_HORIZON,
                     energy_bin_kwh=DEFAULT_ENERGY_BIN_KWH,
-                    terminal_value_per_kwh=DEFAULT_TERMINAL_VALUE):
+                    terminal_value_per_kwh=DEFAULT_TERMINAL_VALUE, *,
+                    terminal_value_fn=None):
     """Choose the first action from a forecast supplied through one interface.
 
     The score is forecast export revenue - import cost - discharge wear, plus
-    the forecast ending battery energy valued as future AC output. States are
-    merged in small battery-energy bins to keep the search inexpensive.
+    a value assigned to forecast ending battery energy. By default this is the
+    original fixed value per future AC kWh. An optional callable supplies a
+    state-dependent terminal value. States are merged in small energy bins;
+    the callable also ranks exact-energy survivors within each bin.
     """
     if not isfinite(energy_bin_kwh) or energy_bin_kwh <= 0:
         raise ValueError("energy_bin_kwh must be positive and finite")
     if not isfinite(terminal_value_per_kwh) or terminal_value_per_kwh < 0:
         raise ValueError("terminal_value_per_kwh must be nonnegative and finite")
+    if terminal_value_fn is not None and not callable(terminal_value_fn):
+        raise TypeError("terminal_value_fn must be callable")
     forecast = forecaster.forecast(view, config, horizon)
     if not forecast:
         return 0.0
@@ -57,11 +62,19 @@ def forecast_action(view, config, forecaster: ForecastProvider,
                 first = request if step == 0 else first_action
                 key = round(next_energy / energy_bin_kwh)
                 old = next_states.get(key)
-                if (old is None or score + terminal_weight * next_energy
-                        > old[1] + terminal_weight * old[0] + 1e-12):
+                if terminal_value_fn is None:
+                    replace = (old is None or score + terminal_weight * next_energy
+                               > old[1] + terminal_weight * old[0] + 1e-12)
+                else:
+                    replace = (old is None or score + terminal_value_fn(next_energy)
+                               > old[1] + terminal_value_fn(old[0]) + 1e-12)
+                if replace:
                     next_states[key] = (next_energy, score, first)
         states = next_states
-    best = max(states.values(), key=lambda state: state[1] + terminal_weight * state[0])
+    if terminal_value_fn is None:
+        best = max(states.values(), key=lambda state: state[1] + terminal_weight * state[0])
+    else:
+        best = max(states.values(), key=lambda state: state[1] + terminal_value_fn(state[0]))
     return best[2]
 
 

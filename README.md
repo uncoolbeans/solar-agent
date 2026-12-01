@@ -20,6 +20,7 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/terminal_sensitivity.py`, `solaralpha/inspect_terminal_holds.py` | Offline terminal-value sweep and interval diagnostics |
 | `solaralpha/perfect_foresight.py`, `solaralpha/perfect_foresight_experiment.py` | Offline whole-episode MILP and six-policy comparison |
 | `solaralpha/forecast_mpc_experiment.py`, `solaralpha/forecast_mpc_report.py`, `solaralpha/forecast_mpc_plots.py` | Offline 144-point forecast-to-MPC financial comparison, report and plots |
+| `solaralpha/terminal_valuation.py`, `solaralpha/dynamic_terminal_experiment.py`, `solaralpha/dynamic_terminal_report.py` | Offline dynamic terminal valuation, matched policy comparison, and plots |
 | `solaralpha/historical_pipeline.py`, `solaralpha/pipeline_diagnostics.py` | Resumable historical ingestion, validation, and development-week diagnostics |
 | `solaralpha/price_forecasting/` | Offline one-hour and ten-horizon price experiments, baselines, and plots |
 | `solaralpha/fetch_historical_sample.py` | Fetches the fixed historical input snapshots if absent |
@@ -187,6 +188,18 @@ The offline [fixed design](data/FORECAST_MPC_EXPERIMENT_SPEC.md) connects the sa
 The full run checkpoints each day/scenario in `data/derived/forecast_mpc_v1/results.json`; rerunning resumes completed entries with the same fixed design. It also runs a genuine $1.10/kWh capped-price counterfactual with rebuilt historical price features and replanned actions. The [financial report](data/FORECAST_MPC_RESULTS.md) gives gross revenue, import expense, wear, net and terminal-adjusted profit, baseline differences, cycling, solar use, forecast errors, runtime and solver status. Six Matplotlib figures are in `plots/forecasting/forecast_mpc_v1/`.
 
 Across the three separate daily episodes, the tuning-selected hybrid earns **$30.64 adjusted** at recorded prices, below the decision-time threshold's **$33.11**. After capping the four extreme 26 November intervals and replanning, the threshold earns **$1.11 adjusted** while the best MPC price input, TCN, earns **−$0.10** in the three-day sum. On the ordinary and negative-price days, no forecast-driven MPC beats decision-time self-consumption. The spike-day revenues therefore cannot establish ordinary-market profitability. These figures are modeled cash flows and terminal adjustments, not the user's electricity bill or independent test results. No held-out summer data, AEMO predispatch, reactive override or hardware was used.
+
+## Dynamic MPC terminal value diagnostic
+
+The offline [prespecified design](data/DYNAMIC_TERMINAL_SPEC.md) compares the unchanged 12-hour MPC with fixed $0.20 and $0.15 internal energy values, a forecast-derived linear value, and a six-hour seasonal continuation value. The continuation calculation uses the previous day's completed observations for the six hours beyond the main horizon, then solves the existing battery economics backward on a 0.25 kWh energy grid. A tail-derived linear secant separates the effect of additional seasonal information from the shape of the continuation value. The evaluator always retains its separate $0.20/kWh final-energy adjustment. Run with the existing NumPy and Matplotlib environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.dynamic_terminal_experiment --smoke-decisions 12
+.\.venv\Scripts\python.exe -m solaralpha.dynamic_terminal_experiment --stage all
+.\.venv\Scripts\python.exe -m solaralpha.dynamic_terminal_report
+```
+
+The full run checkpoints new policies in `data/derived/dynamic_terminal_v1/results.json` and reuses fingerprint-checked fixed controls. It compares the original three development days under observed and capped prices and five prespecified 48-hour development windows. The [results report](data/DYNAMIC_TERMINAL_RESULTS.md) records financial, physical and runtime metrics, same-state decisions and approximation limits. Plots are in `plots/dynamic_terminal_v1/`. The experiment does not train forecasts or use the held-out summer period.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 
