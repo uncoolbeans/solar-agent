@@ -234,6 +234,26 @@ The [fixed financial design](data/SOLAR_MPC_EXPERIMENT_SPEC.md) feeds the saved 
 
 The run saves a resumable, input-fingerprinted checkpoint under `data/derived/solar_mpc_v1/`. The [financial report](data/SOLAR_MPC_RESULTS.md) distinguishes cash, operating reward and evaluator-adjusted reward on the original observed/capped days and five existing contiguous 48-hour development windows. No price/solar model is retrained and no hardware is connected.
 
+## Five-window economic opportunity and demand-forecast benchmark
+
+The offline [fixed design](data/ECONOMIC_DEMAND_EXPERIMENT_SPEC.md) uses the existing certified perfect-foresight MILP on the five previously specified contiguous 48-hour development windows. It verifies and reuses the saved self-consumption, threshold and solar-MPC actions, and adds a no-battery reference. The [economic report](data/ECONOMIC_OPPORTUNITY_RESULTS.md) separates the whole-episode optimum from finite-horizon oracle MPC and explains tariff break-even spreads, negative-price/low-solar opportunities, grid charging, wear and terminal energy. The provisional controller remains the original solar-persistence 12-hour MPC with fixed $0.15/kWh internal value, 0.25 kWh energy bins and frozen price hybrid.
+
+The [demand report](data/DEMAND_FORECAST_RESULTS.md) audits the **modeled** household demand in historical preprocessing and compares four decision-time baselines with one compact 144-point horizon-conditioned XGBoost model. It includes full per-horizon scores, daily energy and peak errors, conditional low/high-load scores and plots. The model has a validated forecast interface but is **not** connected to MPC. The monthly generator seed makes the simulated noise pattern repeat across years; these scores do not estimate accuracy on the user's actual household telemetry.
+
+Run the two reproducible offline experiments in the existing pinned environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.economic_opportunity
+.\.venv\Scripts\python.exe -m solaralpha.demand_forecasting.experiment design
+.\.venv\Scripts\python.exe -m solaralpha.demand_forecasting.experiment train
+.\.venv\Scripts\python.exe -m solaralpha.demand_forecasting.experiment evaluate
+.\.venv\Scripts\python.exe -m solaralpha.economic_demand_report
+.\.venv\Scripts\python.exe -m solaralpha.economic_demand_plots
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+The economic audit checkpoints proof and replay metadata under `data/derived/economic_opportunity_v1/`; the demand design, model, training-only profile and scores are under `data/models/demand_forecast_v1/`. Matplotlib figures are in `plots/economic_demand_v1/`. Only January 2023–November 2025 development history was read; the held-out summer period remains untouched.
+
 ## Historical data pipeline (earlier January 2025 smoke test)
 
 The default downloader fetches and processes **only Sydney-local January 2025**. It uses AEMO's December 2024 boundary file and January 2025 NSW1 monthly price/demand file, plus one explicitly pinned Open-Meteo ERA5 hourly response. Existing raw bytes are never overwritten; `data/raw/source_manifest.json` records source URLs, SHA-256 checksums, sizes, and download metadata. Repeated runs verify cached bytes and make no network requests. It uses the standard library plus `tzdata` on Windows for `zoneinfo` daylight-saving rules; install the pinned package with:
