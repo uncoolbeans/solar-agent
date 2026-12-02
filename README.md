@@ -21,6 +21,8 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/perfect_foresight.py`, `solaralpha/perfect_foresight_experiment.py` | Offline whole-episode MILP and six-policy comparison |
 | `solaralpha/forecast_mpc_experiment.py`, `solaralpha/forecast_mpc_report.py`, `solaralpha/forecast_mpc_plots.py` | Offline 144-point forecast-to-MPC financial comparison, report and plots |
 | `solaralpha/terminal_valuation.py`, `solaralpha/dynamic_terminal_experiment.py`, `solaralpha/dynamic_terminal_report.py` | Offline dynamic terminal valuation, matched policy comparison, and plots |
+| `solaralpha/mpc_numerical_audit.py`, `solaralpha/mpc_numerical_report.py` | Bounded same-state forward/backward MPC resolution and MILP diagnostic |
+| `solaralpha/solar_forecasting/` | Offline 144-point modeled solar-proxy baselines, XGBoost V1, evaluation, plots and validated forecast interface |
 | `solaralpha/historical_pipeline.py`, `solaralpha/pipeline_diagnostics.py` | Resumable historical ingestion, validation, and development-week diagnostics |
 | `solaralpha/price_forecasting/` | Offline one-hour and ten-horizon price experiments, baselines, and plots |
 | `solaralpha/fetch_historical_sample.py` | Fetches the fixed historical input snapshots if absent |
@@ -200,6 +202,22 @@ The offline [prespecified design](data/DYNAMIC_TERMINAL_SPEC.md) compares the un
 ```
 
 The full run checkpoints new policies in `data/derived/dynamic_terminal_v1/results.json` and reuses fingerprint-checked fixed controls. It compares the original three development days under observed and capped prices and five prespecified 48-hour development windows. The [results report](data/DYNAMIC_TERMINAL_RESULTS.md) records financial, physical and runtime metrics, same-state decisions and approximation limits. Plots are in `plots/dynamic_terminal_v1/`. The experiment does not train forecasts or use the held-out summer period.
+
+## MPC numerical audit and first solar forecast
+
+The offline [fixed design](data/SOLAR_FORECAST_EXPERIMENT_SPEC.md) first audits six saved same-state MPC decisions at 0.25, 0.125 and 0.05 kWh state resolution. It normalizes the direct 18-hour objective and the 12-hour continuation objective by the same reserve-state tail constant, checks alternative within-bin pruning, and solves two small continuous-action HiGHS references. The [audit report](data/MPC_NUMERICAL_AUDIT.md) documents predicted objective gaps and solver limits. The original 12-hour controller and provisional fixed $0.15/kWh internal terminal value remain unchanged.
+
+The solar experiment reads the existing January 2023–November 2025 processed history. Its target is the **modeled AC solar proxy** derived from retrospective ERA5 irradiance, not measured home-panel production or a genuinely issued weather forecast. Four decision-time baselines and one compact horizon-conditioned XGBoost model each issue 144 five-minute-start forecasts over 12 hours. The [feature dictionary](data/SOLAR_FEATURE_DICTIONARY.md) spells out the timestamp and availability assumptions; no target-time weather appears in inputs. Run with the existing pinned XGBoost, NumPy, Matplotlib and optional HiGHS dependencies:
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.mpc_numerical_audit
+.\.venv\Scripts\python.exe -m solaralpha.mpc_numerical_report
+.\.venv\Scripts\python.exe -m solaralpha.solar_forecasting.experiment design
+.\.venv\Scripts\python.exe -m solaralpha.solar_forecasting.experiment train
+.\.venv\Scripts\python.exe -m solaralpha.solar_forecasting.evaluation
+```
+
+The [solar results](data/SOLAR_FORECAST_RESULTS.md) include aggregate, daylight, 144-horizon, cloudy/clear, ramp, sunrise/sunset and daily-energy diagnostics. The tuning-selected solar XGBoost reaches **0.288 kW MAE** versus **0.307 kW** for the strongest baseline; reused July–November development MAE is **0.299 versus 0.320 kW**. The baseline has slightly lower daily-energy error. Saved design, model, selection, scores and profile are under `data/models/solar_forecast_v1/`; plots are under `plots/forecasting/solar_v1/`. The validated interface returns ordered timestamps, bounded kW, model identity and freshness status, but is **not connected to MPC**. The held-out summer data and earlier price models/financial results were untouched.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 

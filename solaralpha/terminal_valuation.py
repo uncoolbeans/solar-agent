@@ -139,14 +139,15 @@ class TailTransitionCache:
         return self.tables[key]
 
 
-def continuation_value(tail_forecast, config, transition_cache=None):
+def continuation_value(tail_forecast, config, transition_cache=None, *,
+                       grid_spacing=ENERGY_BIN_KWH, return_reserve_value=False):
     """Backward 72-step Bellman value, relative to energy at reserve."""
     if len(tail_forecast) != TAIL_STEPS:
         raise ValueError("Expected exactly 72 tail forecast observations")
     if any(b.time - a.time != timedelta(minutes=5)
            for a, b in zip(tail_forecast, tail_forecast[1:])):
         raise ValueError("Tail timestamps are not consecutive")
-    grid = energy_grid(config)
+    grid = energy_grid(config, grid_spacing)
     cache = transition_cache or TailTransitionCache(config, grid)
     if len(cache.grid) != len(grid) or not np.allclose(cache.grid, grid):
         raise ValueError("Transition cache has a different energy grid")
@@ -154,9 +155,11 @@ def continuation_value(tail_forecast, config, transition_cache=None):
     for obs in reversed(tail_forecast):
         next_energy, reward = cache.table(obs)
         future = np.max(reward + np.interp(next_energy, grid, future), axis=1)
-    values = future - future[0]
-    return TabulatedTerminalValue(tuple(float(x) for x in grid),
-                                  tuple(float(x) for x in values))
+    reserve_value = float(future[0])
+    values = future - reserve_value
+    result = TabulatedTerminalValue(tuple(float(x) for x in grid),
+                                    tuple(float(x) for x in values))
+    return (result, reserve_value) if return_reserve_value else result
 
 
 def secant_linear_terminal(value, config):

@@ -60,7 +60,8 @@ def _check_inputs(config, episode):
 
 
 def optimize_episode(config: Config, episode: list[Observation], *,
-                     time_limit_s=300.0, mip_rel_gap=1e-7) -> OptimizerResult:
+                     time_limit_s=300.0, mip_rel_gap=1e-7,
+                     terminal_value_per_kwh=EVALUATION_TERMINAL_VALUE) -> OptimizerResult:
     """Solve the exact, continuous-power simulator dispatch as an offline MILP.
 
     Three binary modes per interval enforce exclusive battery direction, grid
@@ -99,7 +100,9 @@ def optimize_episode(config: Config, episode: list[Observation], *,
     upper[offsets["energy"]:offsets["energy"] + n + 1] = config.capacity_kwh
     lower[at("energy", 0)] = initial
     upper[at("energy", 0)] = initial
-    costs[at("energy", n)] = config.eta_discharge * EVALUATION_TERMINAL_VALUE
+    if not isfinite(terminal_value_per_kwh) or terminal_value_per_kwh < 0:
+        raise ValueError("Terminal value must be finite and nonnegative")
+    costs[at("energy", n)] = config.eta_discharge * terminal_value_per_kwh
     for t, obs in enumerate(episode):
         surplus = obs.solar_kw - obs.load_kw
         upper[at("charge", t)] = config.charge_kw
@@ -174,7 +177,7 @@ def optimize_episode(config: Config, episode: list[Observation], *,
                     np.array(indices, dtype=np.int32), np.array(values)),
           "addRows")
     check(h.changeObjectiveOffset(-initial * config.eta_discharge
-                                  * EVALUATION_TERMINAL_VALUE),
+                                  * terminal_value_per_kwh),
           "changeObjectiveOffset")
     h.setMaximize()
     solve_start = perf_counter()
@@ -196,7 +199,7 @@ def optimize_episode(config: Config, episode: list[Observation], *,
         return actions[index]
 
     metrics, rows = run_episode(config, episode, controller,
-                                terminal_value_per_kwh=EVALUATION_TERMINAL_VALUE)
+                                terminal_value_per_kwh=terminal_value_per_kwh)
     errors = [abs(metrics["adjusted_reward"] - h.getObjectiveValue())]
     for t, (_, info, _) in enumerate(rows):
         errors.extend((abs(info["power_kw"] - actions[t]),

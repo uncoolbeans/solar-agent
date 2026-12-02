@@ -1,0 +1,13 @@
+{
+  "model_sha256": "7027b0c20878658e3f19c8777af13be3e9a90ea0a45777ae1ca567f634d6133b",
+  "profile_sha256": "4b98dec4df5e4dea6f5c6c3e87db5a3db26289bba847f893670d7773e67902c4",
+  "rule": "lowest mean of 144 horizon MAEs on all common January-June five-minute tuning origins",
+  "selected": "solar_xgb_v1",
+  "tuning_mae_kw": {
+    "clear_adjusted_persistence": 0.3065863011532326,
+    "latest_persistence": 1.1832408197869075,
+    "previous_local_day": 0.41917275101207196,
+    "solar_xgb_v1": 0.28792186542910914,
+    "training_profile": 0.40437356364206706
+  }
+}
