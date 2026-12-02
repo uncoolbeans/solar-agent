@@ -174,3 +174,35 @@ class SolarForecaster:
                 values = bound_forecast(self.model.predict(x), clear)
                 return assemble_response(request, values, "solar_xgb_v1")
         return assemble_response(request, fallback, "training_profile_fallback", status)
+
+    def forecast_many(self, requests):
+        """Same validated contract as forecast(), with one model call per batch."""
+        requests = tuple(requests)
+        if self.model is None:
+            return [self.forecast(request) for request in requests]
+        answers = [None] * len(requests)
+        positions, matrices, clears = [], [], []
+        for i, request in enumerate(requests):
+            targets, _, status = validate_request(request)
+            if status != "fresh":
+                answers[i] = self.forecast(request)
+                continue
+            try:
+                matrix, clear = features_from_history(request, self.profile)
+            except ValueError:
+                fallback, _ = training_profile_forecast(targets, self.profile)
+                answers[i] = assemble_response(request, fallback,
+                                               "training_profile_fallback",
+                                               "missing_history_source")
+                continue
+            positions.append(i)
+            matrices.append(matrix)
+            clears.append(clear)
+        if positions:
+            predicted = np.asarray(self.model.predict(np.concatenate(matrices)),
+                                   dtype=np.float32).reshape(len(positions), len(HORIZONS))
+            for row, position in enumerate(positions):
+                answers[position] = assemble_response(
+                    requests[position], bound_forecast(predicted[row], clears[row]),
+                    "solar_xgb_v1")
+        return answers

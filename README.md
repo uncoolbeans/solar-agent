@@ -23,6 +23,7 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/terminal_valuation.py`, `solaralpha/dynamic_terminal_experiment.py`, `solaralpha/dynamic_terminal_report.py` | Offline dynamic terminal valuation, matched policy comparison, and plots |
 | `solaralpha/mpc_numerical_audit.py`, `solaralpha/mpc_numerical_report.py` | Bounded same-state forward/backward MPC resolution and MILP diagnostic |
 | `solaralpha/solar_forecasting/` | Offline 144-point modeled solar-proxy baselines, XGBoost V1, evaluation, plots and validated forecast interface |
+| `solaralpha/solar_mpc_experiment.py`, `solaralpha/solar_mpc_report.py`, `solaralpha/solar_mpc_plots.py` | Matched offline solar-forecast-to-MPC financial comparison and figures |
 | `solaralpha/historical_pipeline.py`, `solaralpha/pipeline_diagnostics.py` | Resumable historical ingestion, validation, and development-week diagnostics |
 | `solaralpha/price_forecasting/` | Offline one-hour and ten-horizon price experiments, baselines, and plots |
 | `solaralpha/fetch_historical_sample.py` | Fetches the fixed historical input snapshots if absent |
@@ -217,7 +218,21 @@ The solar experiment reads the existing January 2023–November 2025 processed h
 .\.venv\Scripts\python.exe -m solaralpha.solar_forecasting.evaluation
 ```
 
-The [solar results](data/SOLAR_FORECAST_RESULTS.md) include aggregate, daylight, 144-horizon, cloudy/clear, ramp, sunrise/sunset and daily-energy diagnostics. The tuning-selected solar XGBoost reaches **0.288 kW MAE** versus **0.307 kW** for the strongest baseline; reused July–November development MAE is **0.299 versus 0.320 kW**. The baseline has slightly lower daily-energy error. Saved design, model, selection, scores and profile are under `data/models/solar_forecast_v1/`; plots are under `plots/forecasting/solar_v1/`. The validated interface returns ordered timestamps, bounded kW, model identity and freshness status, but is **not connected to MPC**. The held-out summer data and earlier price models/financial results were untouched.
+The [solar results](data/SOLAR_FORECAST_RESULTS.md) include aggregate, daylight, 144-horizon, cloudy/clear, ramp, sunrise/sunset and daily-energy diagnostics. The tuning-selected solar XGBoost reaches **0.288 kW MAE** versus **0.307 kW** for the strongest baseline; reused July–November development MAE is **0.299 versus 0.320 kW**. The baseline has slightly lower daily-energy error. Saved design, model, selection, scores and profile are under `data/models/solar_forecast_v1/`; plots are under `plots/forecasting/solar_v1/`. The validated interface returns ordered timestamps, bounded kW, model identity and freshness status. The held-out summer data and earlier price models/financial results were untouched.
+
+## Solar forecasts in offline MPC
+
+The [fixed financial design](data/SOLAR_MPC_EXPERIMENT_SPEC.md) feeds the saved solar XGBoost model, clear-sky-adjusted persistence, a tuning-selected single-crossover hybrid and a separate night-masked persistence control into the unchanged 12-hour MPC. Original unmasked solar persistence remains the primary control. All use the same frozen price hybrid, load persistence, battery settings and hypothetical tariff. Only the offline runner can substitute future solar for an oracle diagnostic. Solar source values are still the modeled ERA5 proxy, not panel telemetry. An invalid or stale solar response explicitly falls back to the original completed-reading persistence input.
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.solar_mpc_experiment --stage smoke
+.\.venv\Scripts\python.exe -m solaralpha.solar_mpc_experiment --stage all
+.\.venv\Scripts\python.exe -m solaralpha.solar_mpc_experiment --finalize
+.\.venv\Scripts\python.exe -m solaralpha.solar_mpc_plots
+.\.venv\Scripts\python.exe -m solaralpha.solar_mpc_report
+```
+
+The run saves a resumable, input-fingerprinted checkpoint under `data/derived/solar_mpc_v1/`. The [financial report](data/SOLAR_MPC_RESULTS.md) distinguishes cash, operating reward and evaluator-adjusted reward on the original observed/capped days and five existing contiguous 48-hour development windows. No price/solar model is retrained and no hardware is connected.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 

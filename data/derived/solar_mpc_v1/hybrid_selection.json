@@ -1,0 +1,16 @@
+{
+  "data_used": "January-June 2025 tuning per-horizon MAE only",
+  "decision": {
+    "all_clear_mae_kw": 0.3065863011532326,
+    "all_xgb_mae_kw": 0.28792186542910914,
+    "constructed": true,
+    "crossover_minutes": 145,
+    "crossover_steps": 29,
+    "improvement_required_kw": 0.002,
+    "rule": "smallest k minimizing mean of 144 January-June tuning horizon MAEs; require at least 0.002 kW improvement over both parents",
+    "selected_mae_kw": 0.28291830496497583
+  },
+  "solar_model_sha256": "7027b0c20878658e3f19c8777af13be3e9a90ea0a45777ae1ca567f634d6133b",
+  "solar_results_sha256": "085eef0a3042b42ba1dc3eeaa2849782f5227e501ceafa699b43707533f24d08",
+  "spec_sha256": "2ab0de8291b951489fca8285f463a9220f9fed1daa6c0eccd1b9527402468bec"
+}
