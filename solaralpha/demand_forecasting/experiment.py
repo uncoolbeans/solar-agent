@@ -31,6 +31,11 @@ def sha(path):
     return sha256(Path(path).read_bytes()).hexdigest()
 
 
+def _profile_sources(source_hashes):
+    return {k:v for k,v in source_hashes.items()
+            if k<"2025-01" or k=="alternative_demand_v1"}
+
+
 def design(data, output=OUTPUT):
     counts = {part:{"all_five_minute_origins":len(data.eligible[part]),
                     "hourly_rotating_origins":len(sampled_hourly_origins(data,part))}
@@ -48,15 +53,15 @@ def design(data, output=OUTPUT):
               "held_out":"December 2025-February 2026 never loaded"}
     _write_json_atomic(output/"design.json",record)
     profile = {"source":"training_only_local_weekday_five_minute_median",
-               "source_sha256":{k:v for k,v in data.source_hashes.items() if k<"2025-01"},
+               "source_sha256":_profile_sources(data.source_hashes),
                "values_kw":[float(x) for x in data.profile]}
     _write_json_atomic(output/"training_profile.json",profile)
     return record
 
 
-def train(output=OUTPUT):
+def train(output=OUTPUT,data=None):
     import xgboost as xgb
-    data = load_data()
+    data = load_data() if data is None else data
     fixed = design(data,output)
     train_origins = sampled_hourly_origins(data,"train")
     tune_origins = sampled_hourly_origins(data,"tune")
@@ -98,7 +103,7 @@ def load_model(output=OUTPUT):
             meta["design_sha256"] != sha(output/"design.json") or
             meta["profile_sha256"] != sha(output/"training_profile.json") or
             profile["source_sha256"] !=
-            {k:v for k,v in design_record["source_csv_sha256"].items() if k<"2025-01"}):
+            _profile_sources(design_record["source_csv_sha256"])):
         raise ValueError("Saved demand model/profile identity or feature ordering differs")
     model = xgb.XGBRegressor()
     model.load_model(path)
@@ -188,8 +193,8 @@ def evaluate_partition(data,part,model,low,high,batch=256):
     return result
 
 
-def evaluate(output=OUTPUT):
-    data = load_data()
+def evaluate(output=OUTPUT,data=None):
+    data = load_data() if data is None else data
     fixed = json.loads((output/"design.json").read_text(encoding="utf-8"))
     if fixed["source_csv_sha256"] != data.source_hashes or fixed["spec_sha256"] != sha(SPEC):
         raise ValueError("Demand evaluation dataset or fixed design differs")

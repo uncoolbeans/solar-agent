@@ -24,6 +24,8 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/mpc_numerical_audit.py`, `solaralpha/mpc_numerical_report.py` | Bounded same-state forward/backward MPC resolution and MILP diagnostic |
 | `solaralpha/solar_forecasting/` | Offline 144-point modeled solar-proxy baselines, XGBoost V1, evaluation, plots and validated forecast interface |
 | `solaralpha/solar_mpc_experiment.py`, `solaralpha/solar_mpc_report.py`, `solaralpha/solar_mpc_plots.py` | Matched offline solar-forecast-to-MPC financial comparison and figures |
+| `solaralpha/combined_forecasting.py`, `solaralpha/combined_mpc_*.py` | Validated combined forecast input, offline MPC comparison, diagnostics, report and plots |
+| `solaralpha/demand_forecasting/independent_noise.py`, `solaralpha/demand_noise_financial.py` | Separately versioned demand-noise robustness benchmark and matched financial paths |
 | `solaralpha/historical_pipeline.py`, `solaralpha/pipeline_diagnostics.py` | Resumable historical ingestion, validation, and development-week diagnostics |
 | `solaralpha/price_forecasting/` | Offline one-hour and ten-horizon price experiments, baselines, and plots |
 | `solaralpha/fetch_historical_sample.py` | Fetches the fixed historical input snapshots if absent |
@@ -238,7 +240,7 @@ The run saves a resumable, input-fingerprinted checkpoint under `data/derived/so
 
 The offline [fixed design](data/ECONOMIC_DEMAND_EXPERIMENT_SPEC.md) uses the existing certified perfect-foresight MILP on the five previously specified contiguous 48-hour development windows. It verifies and reuses the saved self-consumption, threshold and solar-MPC actions, and adds a no-battery reference. The [economic report](data/ECONOMIC_OPPORTUNITY_RESULTS.md) separates the whole-episode optimum from finite-horizon oracle MPC and explains tariff break-even spreads, negative-price/low-solar opportunities, grid charging, wear and terminal energy. The provisional controller remains the original solar-persistence 12-hour MPC with fixed $0.15/kWh internal value, 0.25 kWh energy bins and frozen price hybrid.
 
-The [demand report](data/DEMAND_FORECAST_RESULTS.md) audits the **modeled** household demand in historical preprocessing and compares four decision-time baselines with one compact 144-point horizon-conditioned XGBoost model. It includes full per-horizon scores, daily energy and peak errors, conditional low/high-load scores and plots. The model has a validated forecast interface but is **not** connected to MPC. The monthly generator seed makes the simulated noise pattern repeat across years; these scores do not estimate accuracy on the user's actual household telemetry.
+The [demand report](data/DEMAND_FORECAST_RESULTS.md) audits the **modeled** household demand in historical preprocessing and compares four decision-time baselines with one compact 144-point horizon-conditioned XGBoost model. It includes full per-horizon scores, daily energy and peak errors, conditional low/high-load scores and plots. The model was initially benchmarked separately, then connected only in the later offline combined-MPC experiment below. The monthly generator seed makes the simulated noise pattern repeat across years; these scores do not estimate accuracy on the user's actual household telemetry.
 
 Run the two reproducible offline experiments in the existing pinned environment:
 
@@ -253,6 +255,32 @@ Run the two reproducible offline experiments in the existing pinned environment:
 ```
 
 The economic audit checkpoints proof and replay metadata under `data/derived/economic_opportunity_v1/`; the demand design, model, training-only profile and scores are under `data/models/demand_forecast_v1/`. Matplotlib figures are in `plots/economic_demand_v1/`. Only January 2023–November 2025 development history was read; the held-out summer period remains untouched.
+
+## Combined forecasts and demand-noise robustness in offline MPC
+
+The [combined-MPC fixed design](data/COMBINED_MPC_EXPERIMENT_SPEC.md) compares original solar/demand persistence, frozen solar hybrid alone, saved demand XGBoost alone and both together under the same frozen price forecast and unchanged 12-hour MPC. It also includes a training-calendar demand baseline, matched rules, five-window oracle diagnostics and the existing certified whole-episode MILP. The [combined report](data/COMBINED_MPC_RESULTS.md) separates forecast quality from realised financial performance and records physical flows, battery wear, SOC and runtime. Future observations are accessible only in the offline oracle runner. The saved demand forecast changes the MPC plan; physical transitions and settlement always use the realised modeled load.
+
+The [independent-noise design](data/DEMAND_NOISE_ROBUSTNESS_SPEC.md) creates a separately versioned demand path with the same deterministic formula and independent timestamp-keyed Gaussian noise. It trains a separate demand XGBoost artifact with the same architecture and chronological partitions, then compares matched policies and a new certified MILP on selected alternative paths. The [noise report](data/DEMAND_NOISE_ROBUSTNESS_RESULTS.md) describes its limits. Neither experiment measures actual household load or touches the held-out summer period.
+
+The four-way tuning comparison retains original solar and demand persistence as the provisional control. Combined inputs substantially improve net-demand MAE but do not improve adjusted reward across the five selected 48-hour windows. An all-oracle 12-hour MPC remains below the certified continuous-action whole-episode MILP, so forecast quality is only one part of the remaining gap.
+
+Run from the project root in the existing pinned environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.combined_mpc_experiment --stage smoke
+.\.venv\Scripts\python.exe -m solaralpha.combined_mpc_experiment --stage all
+.\.venv\Scripts\python.exe -m solaralpha.combined_mpc_experiment --stage oracles
+.\.venv\Scripts\python.exe -m solaralpha.combined_mpc_diagnostics
+.\.venv\Scripts\python.exe -m solaralpha.demand_forecasting.independent_noise build
+.\.venv\Scripts\python.exe -m solaralpha.demand_forecasting.independent_noise train
+.\.venv\Scripts\python.exe -m solaralpha.demand_forecasting.independent_noise evaluate
+.\.venv\Scripts\python.exe -m solaralpha.demand_noise_financial
+.\.venv\Scripts\python.exe -m solaralpha.combined_mpc_report
+.\.venv\Scripts\python.exe -m solaralpha.combined_mpc_plots
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+The combined checkpoint and diagnostics are under `data/derived/combined_mpc_v1/`; the independent-noise data and financial results are under `data/derived/demand_noise_v1/`, with its model saved separately. Matplotlib figures are under `plots/combined_mpc_v1/`. The original price, solar, demand and financial artifacts remain frozen.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 
