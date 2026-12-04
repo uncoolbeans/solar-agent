@@ -73,7 +73,8 @@ def _check_inputs(config, episode):
 def optimize_episode(config: Config, episode: list[Observation], *,
                      time_limit_s=300.0, mip_rel_gap=1e-7,
                      terminal_value_per_kwh=EVALUATION_TERMINAL_VALUE,
-                     objective_mode="adjusted") -> OptimizerResult:
+                     objective_mode="adjusted", mip_abs_gap=None,
+                     threads=None, fixed_first_action_kw=None) -> OptimizerResult:
     """Solve the exact, continuous-power simulator dispatch as an offline MILP.
 
     Three binary modes per interval enforce exclusive battery direction, grid
@@ -86,6 +87,12 @@ def optimize_episode(config: Config, episode: list[Observation], *,
         raise ValueError("time_limit_s must be finite and positive")
     if not isfinite(mip_rel_gap) or mip_rel_gap < 0:
         raise ValueError("mip_rel_gap must be finite and nonnegative")
+    if mip_abs_gap is not None and (not isfinite(mip_abs_gap) or mip_abs_gap < 0):
+        raise ValueError("mip_abs_gap must be finite and nonnegative")
+    if threads is not None and (not isinstance(threads, int) or threads < 1):
+        raise ValueError("threads must be a positive integer")
+    if fixed_first_action_kw is not None and not isfinite(fixed_first_action_kw):
+        raise ValueError("fixed_first_action_kw must be finite")
     try:
         import highspy
         import numpy as np
@@ -128,6 +135,17 @@ def optimize_episode(config: Config, episode: list[Observation], *,
         # before the requested action, even when solar is being curtailed.
         upper[at("discharge", t)] = min(config.discharge_kw,
                                          max(0.0, config.export_kw - surplus))
+        if t == 0 and fixed_first_action_kw is not None:
+            if fixed_first_action_kw >= 0:
+                if fixed_first_action_kw > upper[at("charge", t)] + 1e-9:
+                    raise ValueError("Fixed first charge exceeds power limit")
+                lower[at("charge", t)] = upper[at("charge", t)] = fixed_first_action_kw
+                upper[at("discharge", t)] = 0.
+            else:
+                if -fixed_first_action_kw > upper[at("discharge", t)] + 1e-9:
+                    raise ValueError("Fixed first discharge exceeds export or power limit")
+                lower[at("discharge", t)] = upper[at("discharge", t)] = -fixed_first_action_kw
+                upper[at("charge", t)] = 0.
         upper[at("import", t)] = obs.load_kw + config.charge_kw
         upper[at("export", t)] = config.export_kw
         upper[at("curtail", t)] = max(0.0, surplus - config.export_kw)
@@ -179,6 +197,10 @@ def optimize_episode(config: Config, episode: list[Observation], *,
     h.setOptionValue("output_flag", False)
     h.setOptionValue("time_limit", time_limit_s)
     h.setOptionValue("mip_rel_gap", mip_rel_gap)
+    if mip_abs_gap is not None:
+        h.setOptionValue("mip_abs_gap", mip_abs_gap)
+    if threads is not None:
+        h.setOptionValue("threads", threads)
     def check(status, operation):
         if status != highspy.HighsStatus.kOk:
             raise RuntimeError(f"HiGHS {operation} failed: {status}")
@@ -204,6 +226,13 @@ def optimize_episode(config: Config, episode: list[Observation], *,
     # HiGHS returns kWarning at an ordinary time limit. The model status and
     # bound still need to be inspected instead of discarding the solve.
     run_status = h.run()
+    if run_status == highspy.HighsStatus.kError and threads is not None:
+        # HiGHS has a process-global scheduler. Earlier solves may have
+        # initialised it with the default thread count (notably in a shared
+        # unittest process). Reset only after that conflict is observed, then
+        # retry the same model with its explicitly requested thread count.
+        highspy.Highs.resetGlobalScheduler(True)
+        run_status = h.run()
     if run_status not in (highspy.HighsStatus.kOk, highspy.HighsStatus.kWarning):
         raise RuntimeError(f"HiGHS run failed: {run_status}")
     solver_runtime_s = perf_counter() - solve_start

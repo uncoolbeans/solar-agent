@@ -1,0 +1,234 @@
+{
+  "cases": {
+    "2025-02-10": {
+      "cache_mib": 1.0321044921875,
+      "cache_sha256": "e53560705238940a3434ac7219757afff1af0e124fd1a9d46e04cacc8f1d536a",
+      "episode_hash": "73be8854658ea90233d3223cb366d041ce63a0ac1167ea2fd96bf675c9f1e073",
+      "first_decision_utc": "2025-02-09T13:00:00+00:00",
+      "forecast_assembly_runtime_s": 1.1788315000012517,
+      "last_decision_utc": "2025-02-11T12:55:00+00:00",
+      "rows": 576
+    },
+    "2025-02-20": {
+      "cache_mib": 1.042764663696289,
+      "cache_sha256": "c8d27246fc2194c36e0c305606e6becd03f3281cbf0776eee79f3f731fd2a350",
+      "episode_hash": "cd8802e00fbb7facfbe2a39d51853596d35aa9d2d5ee5e08f3bdfb381a4e8aa6",
+      "first_decision_utc": "2025-02-19T13:00:00+00:00",
+      "forecast_assembly_runtime_s": 1.19540440000128,
+      "last_decision_utc": "2025-02-21T12:55:00+00:00",
+      "rows": 576
+    },
+    "2025-05-21": {
+      "cache_mib": 1.0084657669067383,
+      "cache_sha256": "ec83edd99329156dd1cbe3d482a248e095c377d74731342833d6f0ffd9dabe6c",
+      "episode_hash": "8947dd3e78987636be1916db11a975b34972c6c0f76ef54d38a23be686f51846",
+      "first_decision_utc": "2025-05-20T14:00:00+00:00",
+      "forecast_assembly_runtime_s": 1.1770256999880075,
+      "last_decision_utc": "2025-05-22T13:55:00+00:00",
+      "rows": 576
+    },
+    "2025-08-08": {
+      "cache_mib": 1.015035629272461,
+      "cache_sha256": "130cafa6498c57aa447cf8c08d20d0458ad4a05a9cb39f45743e7be24a53c532",
+      "episode_hash": "0ccf2e46a97f68d3ba97911bb3e54c8b4a0d2e4efa840628da355fdb6d323ba8",
+      "first_decision_utc": "2025-08-07T14:00:00+00:00",
+      "forecast_assembly_runtime_s": 1.1633445000043139,
+      "last_decision_utc": "2025-08-09T13:55:00+00:00",
+      "rows": 576
+    },
+    "2025-10-11": {
+      "cache_mib": 1.0566539764404297,
+      "cache_sha256": "05978669cab5257ff784e630ff6ab9b933ac38b5f011abf6b88e5ce21e492b31",
+      "episode_hash": "dd2393a970e159438a93d91c2d74a606f80c164eebd618ea15a5353e96798484",
+      "first_decision_utc": "2025-10-10T13:00:00+00:00",
+      "forecast_assembly_runtime_s": 1.1744805000489578,
+      "last_decision_utc": "2025-10-12T12:55:00+00:00",
+      "rows": 576
+    },
+    "2025-11-26": {
+      "cache_mib": 0.5181121826171875,
+      "cache_sha256": "e924bdbf30a589e89f23acf13e20f9c37d990d33b3aae8d3d236ed2e46f9caf1",
+      "episode_hash": "c142fcd882d7d369b206540b175a7a3feb3487b8a33b42648e51258123999d31",
+      "first_decision_utc": "2025-11-25T13:00:00+00:00",
+      "forecast_assembly_runtime_s": 0.5859064999967813,
+      "last_decision_utc": "2025-11-26T12:55:00+00:00",
+      "rows": 288
+    }
+  },
+  "old_preparation_metadata": {
+    "demand_design_sha256": "0f230a945a7dd9d16449c91bc59bfb778dc1162cd68ddb9800c3edd0238907ae",
+    "demand_model_sha256": "97dea01678a066e227b265e3e19af9f72a70d2f5d52cc5ef931516741bb912bd",
+    "demand_response_sha256": {
+      "demand_xgb_v1": "b512ec4d0e4a0f39fb1cd85f7d74662e09140dcb29a2fe68ba3f289d8c7588c9",
+      "training_calendar_profile": "c18043e0b0f4acea5e0f84c9b7338f477f77073247ed0f9b3c8daa9f242ca709"
+    },
+    "demand_source_sha256": {
+      "2023-01": "2e8fcc437d4bd1f1f9818feab58f9b32dcaf7931ee1f4bfd3658e29e853e4d2b",
+      "2023-02": "85bd6ad798c8a64478fa07ddbfdc8b34bf67f4f0d13afa129aba8494e61e0ee3",
+      "2023-03": "b502511c90fd52f6deaab8a6c47803aae86ac0b421b2853e5318a7adbfd22865",
+      "2023-04": "5e1084204a1011706cb801e5e1676a8195d8bdaa8196409ed5bcf3869cb03451",
+      "2023-05": "f9ad3cb562fa649d1b18cf4e06884c6c880981b4b0398ebb0e7fee1103ba8154",
+      "2023-06": "1bbb223708da208b71dd27177b57fcb19e294fcf1679233b08efeb49bd20027d",
+      "2023-07": "4686ce0f8c2c6a6f3a8f7a72567c3d1848b72623bff33568e21fde51520efc50",
+      "2023-08": "c2227b25286a4ba9a281389aa707da06407eec5d3dd37d39488f35d41fe32dca",
+      "2023-09": "d3ca9859d5cf70571d57eaa2a4b611ff1b0d3b0e1f4a7388cd440b4d042380c8",
+      "2023-10": "166eca0f4e308e65b3cd1c8bf6911c71675fa3bf1986faa70096dbe76be1b275",
+      "2023-11": "220db84fd911765b7757a2887bc15d04b126b7697af4bc4d5fb720de63364322",
+      "2023-12": "b76eb734b0098b51366f9743f51ea368d308c4973b4ed559f88eef92908bc525",
+      "2024-01": "348d64a7dcccb09e838b84136e4ab2dbb2fe2e22ef2ad60fcf607a6a4749d59d",
+      "2024-02": "c08e364e262ad5fb809c42ab317b7a3018528b1566121ad37ecb7f8f0a4667c2",
+      "2024-03": "90e540788d0639e671c9e2a3f753b47b0a13d4fe29179cd929211491494a26f2",
+      "2024-04": "60741632519a7ce510467cee2dd5f4b5aa01e2fdc914477feb7343f998c23c3f",
+      "2024-05": "f825981c10259160454c19f7a9c2ae90c56265e5496a6ffb33be901dc684e2a1",
+      "2024-06": "f537642349c169716f4e40af576cb6450925e2ce7cd97506166d55d0ae11b5d2",
+      "2024-07": "afe1a4a65599b20b051b3d2ff9cc97f5a6c519532d9ecdf97e04c8de6c13aa5b",
+      "2024-08": "93591c92a0c766cd605899bac32172d889c3082fec1c898018681f0c35a40d9b",
+      "2024-09": "62eb64453bd94062293832329fc2b8df1f21bc0740f278b2ad9f1c380b7c00fb",
+      "2024-10": "33fa14fbf656b216ba39f008e4db49916fe6aed2aaba7220ceab3015261a0ea8",
+      "2024-11": "1f0328cdf7c84a0f822625495e4482bc7def51334fb1cb19c87128cb0fe4bbf8",
+      "2024-12": "a041a91958ce67324c59907130475b17f78f352e16b2b5daa2bb73563859aa58",
+      "2025-01": "96b87f943e35574d33ecfd37c818926527a866de08a43548b39653d4fbc6ea5a",
+      "2025-02": "c674fdb68ab9501bc6ea320bb6fa2111ca2912f5fe97066c4d14ac8adfe2c164",
+      "2025-03": "d91be57405beed3b0e004c5a68ca228082b4dc1e2f738d0360ca88f07871f401",
+      "2025-04": "2f89503b0ab0c0564dd1843d61f525f7a2b1bc492006b1a997290b2b5a54a76c",
+      "2025-05": "85829f05d6f928a4ba51618000a3ab63c6f0852fa6cd027bd14f414cd39e4ee9",
+      "2025-06": "07c2ceeee03623bfe8db9db09cc2bf0d8587479b5d5b33c76e9a249707f7778f",
+      "2025-07": "8ffcb0bf391359de7bf16f607764f11494183b3ed1698d2bf096ae84a2977dfa",
+      "2025-08": "de062d7f93482261cff4d260873d1744e17497a27771ebe4b53be27034471487",
+      "2025-09": "46a6498e7635f5f259de444e36c664485e4ab203460cc03dcb78bd7b6760ac14",
+      "2025-10": "edc733ff052c686e4f32fd26b5992f8c813b7b819c95e4a19d8ddf249439722e",
+      "2025-11": "319ee18384803f8fbd993698d7eade096706e96c45629029599cdc245b870e0b"
+    },
+    "economic_result_sha256": "1fa2d9b457f6e524b76c526b1eae9058d4f14a76522a73e2c0e22a781a2c3d64",
+    "energy_bin_kwh": 0.25,
+    "evaluation_terminal_value": 0.2,
+    "held_out": "December 2025-February 2026 untouched",
+    "horizon_steps": 144,
+    "internal_terminal_value": 0.15,
+    "price_checkpoint_metadata": {
+      "bottleneck_metadata": {
+        "cap_aud_per_kwh": 1.1,
+        "capped_identical_episode_and_forecast_days": [
+          "2025-07-04",
+          "2025-09-20"
+        ],
+        "capped_model_reinference_days": [
+          "2025-07-04",
+          "2025-09-20",
+          "2025-11-26"
+        ],
+        "config_sha256": "5eba9cf7eb602cdbbbc68ce4be97231ac30cb0009e50ce50f1c9e0b8b2e4d24e",
+        "episodes_sha256": {
+          "capped:2025-07-04": "0d4f9434b4cff982778c0352673d28ca34b7f57743754818697f49a482485668",
+          "capped:2025-09-20": "48b159779f5d94de7614b2276b5dab872e2f0649d0a5e9f39278d272949529c7",
+          "capped:2025-11-26": "f08cf350e2dbb6f189c9522ca0a77ddefe7d7378306eb863c8891ff185d701d7",
+          "observed:2025-02-10": "73be8854658ea90233d3223cb366d041ce63a0ac1167ea2fd96bf675c9f1e073",
+          "observed:2025-02-20": "cd8802e00fbb7facfbe2a39d51853596d35aa9d2d5ee5e08f3bdfb381a4e8aa6",
+          "observed:2025-05-21": "8947dd3e78987636be1916db11a975b34972c6c0f76ef54d38a23be686f51846",
+          "observed:2025-07-04": "0d4f9434b4cff982778c0352673d28ca34b7f57743754818697f49a482485668",
+          "observed:2025-08-08": "0ccf2e46a97f68d3ba97911bb3e54c8b4a0d2e4efa840628da355fdb6d323ba8",
+          "observed:2025-09-20": "48b159779f5d94de7614b2276b5dab872e2f0649d0a5e9f39278d272949529c7",
+          "observed:2025-10-11": "dd2393a970e159438a93d91c2d74a606f80c164eebd618ea15a5353e96798484",
+          "observed:2025-11-26": "c142fcd882d7d369b206540b175a7a3feb3487b8a33b42648e51258123999d31"
+        },
+        "evaluation_terminal_value_aud_per_kwh": 0.2,
+        "held_out": "December 2025-February 2026 not accessed",
+        "horizon_hours": [
+          1,
+          3,
+          6,
+          12
+        ],
+        "oracle_beyond_episode_price": "frozen_ml_price",
+        "oracle_beyond_episode_solar_load": "latest_completed_persistence",
+        "original_days": [
+          "2025-07-04",
+          "2025-09-20",
+          "2025-11-26"
+        ],
+        "original_result_sha256": "8c8bf002cd8640942b4488462416b7ada30468c5605a58a6c6e124e7f425c0d4",
+        "prediction_archives_sha256": {
+          "evaluate": "eae145f4aa9e72565467983545206b43abdb98acba04bf1c3ea0751f93b255b9",
+          "tune": "7706362165ac76d15fbbc6e91ea188fecd7aac387120d836180e106813b79cb9"
+        },
+        "responses_sha256": {
+          "capped:2025-07-04": "a7d9202a00c372a3b0c3fe53d0cb13015a5f178e9b2f69cffffae085dd0436f9",
+          "capped:2025-09-20": "dcf178e0c73f14a55159ebe9916ce4a80dfc589a33583f825e3139bb5f1d37ef",
+          "capped:2025-11-26": "8a03b610985d6e96b0aabb06c96f68a2cd57c8c541c01f2bcf2d9d6848a74689",
+          "observed:2025-02-10": "2b5376c2ca47490a68cecd07aeba808cdc45a765b7e048a7f9f0b6ac8b6607c6",
+          "observed:2025-02-20": "b83181559a9042d7ba44b94b709bac50c95fdc1eac6f573a114d1d1ff8888d57",
+          "observed:2025-05-21": "67765c1598b2c0dfc28ef847ed0ea1801bda902c0bed191055260c19f8475666",
+          "observed:2025-07-04": "a7d9202a00c372a3b0c3fe53d0cb13015a5f178e9b2f69cffffae085dd0436f9",
+          "observed:2025-08-08": "07475150c897a33e9b3b2a5081ba72ffd67262c05cc809841d8120638c662278",
+          "observed:2025-09-20": "dcf178e0c73f14a55159ebe9916ce4a80dfc589a33583f825e3139bb5f1d37ef",
+          "observed:2025-10-11": "9f863c158031450f94f53c89f7c4d3d41aecc5277b9f4bafbc721b8a51be433f",
+          "observed:2025-11-26": "a11f69e5f65a65913583531a32b9c513d9085a9da134ed024a83c9cc976d5a45"
+        },
+        "reused_evaluation_windows": [
+          "2025-08-08",
+          "2025-10-11"
+        ],
+        "schema_version": 1,
+        "selection_sha256": "120496861cbb18543cc104d2f586909f86e542dd3dd99f1afc25035dfbf73f6a",
+        "terminal_values": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2
+        ],
+        "tuning_windows": [
+          "2025-02-10",
+          "2025-02-20",
+          "2025-05-21"
+        ]
+      },
+      "bottleneck_sha256": "caa1f64d486cd55433a76eadca08cbccedcf219397fb7bc7439da7b8b5e72ffd",
+      "evaluation_terminal_value_aud_per_kwh": 0.2,
+      "far_end_value_aud_per_deliverable_kwh": 0.15,
+      "held_out": "December 2025-February 2026 not accessed",
+      "history_sha256": {
+        "capped:2025-07-04": "c85c5eb1f92374a08a5eb82ed4d5c3a181208478435f45d694eb48ecfc975a1b",
+        "capped:2025-09-20": "2f72c1af0e47bee914ea8aa43e5d1804f1a552605ac116e0fbaa54e79fcfdbe2",
+        "capped:2025-11-26": "92c07a395889cbf9aa7c8ebd5716bf72a6650177a607d7d1cb497cb7a28776b5",
+        "observed:2025-02-10": "5deba8db62a4cf780a90f9cc62e8b26e86da2b7bb92427468b584d945943cb02",
+        "observed:2025-02-20": "2f415b9bdb09399e4d330935219a2a6d5a3e23629b3e9a759955459014e92b10",
+        "observed:2025-05-21": "69ac16e0214767f4beee3ac77cfd6dd865675a57b0015ae1a5e473821399ccd0",
+        "observed:2025-07-04": "c85c5eb1f92374a08a5eb82ed4d5c3a181208478435f45d694eb48ecfc975a1b",
+        "observed:2025-08-08": "4d9c0dd42aca1b7294d320bd9266cbae36a539e1739c3defbcdc4604cb3b44de",
+        "observed:2025-09-20": "2f72c1af0e47bee914ea8aa43e5d1804f1a552605ac116e0fbaa54e79fcfdbe2",
+        "observed:2025-10-11": "f6ec1ad7e0a863c2b9d42463685457ef078ac21bcbafb590e4f07c969e63ae9e",
+        "observed:2025-11-26": "8e2ba3073e167fda17b57208467cce2a7e0d5960982f0830c07d4978580606e9"
+      },
+      "information_matched_control": "tail_secant",
+      "main_steps": 144,
+      "policies": [
+        "fixed_020",
+        "fixed_015",
+        "dynamic_linear",
+        "continuation"
+      ],
+      "schema_version": 1,
+      "spec_sha256": "4099cfa68d8e813b18fc9af8afd5dbba31c16bb12354064e8c0d6b992d70bb21",
+      "tail_source": "target UTC minus 24 hours, must precede decision",
+      "tail_steps": 72,
+      "terminal_grid_kwh": 0.25
+    },
+    "solar_response_sha256": {
+      "solar_clear_adjusted": "6b47d91f10df142b4a631d7897c8176c98ab65c14d8ca0b73a7526bf67ed3061",
+      "solar_hybrid_tuned": "f075f78b420c0077ca5eaa40cb652033e44d23a33a89cfc281847684563fb2ac",
+      "solar_persistence_masked": "eba42526f70c09a9c3a14aa1f6ac19583cf80c57cea4b2ba27efafa35ab022ae",
+      "solar_xgb_v1": "4c5964f06ae4ebd17dbc2500e7601994a5a7f29a977ed19d281d0e409f49815d"
+    },
+    "solar_result_sha256": "93fa40a2ae855d3e35f44df85324e581bc006ccbb8b5c01292f0967288e19940",
+    "spec_sha256": "1f6265f4414d6354708b1c73bd2c32a0c9edc120b52390c09c788cdd78311bd6"
+  },
+  "old_preparation_runtime_s": 215.88809769996442,
+  "old_solar_demand_generation_runtime_s": {
+    "demand_s": 31.08227509999415,
+    "solar_s": 22.258870500023477
+  },
+  "prior_results_sha256": "d89cc1d10ae098b835c96cf7a75df853041729a78e80442b4732eeb594c3120f",
+  "schema": 1,
+  "spec_sha256": "614da4bc59119efa3a2fa1094b8c479ab1a9f037f93532e6a155e2e353fb7156"
+}

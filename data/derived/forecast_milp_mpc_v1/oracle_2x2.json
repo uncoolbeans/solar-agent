@@ -1,0 +1,162 @@
+{
+  "cases": {
+    "2025-02-10": {
+      "dp_combined": {
+        "adjusted_reward": 2.2522896961308407,
+        "cash_flow": 2.588971135536766,
+        "reward": 1.193420726153934
+      },
+      "dp_oracle": {
+        "adjusted_reward": 3.0975381002411906,
+        "cash_flow": 3.3842761206589183,
+        "final_soc": 0.6926761487785711,
+        "reward": 1.999284052203335
+      },
+      "milp_combined": {
+        "adjusted_reward": 2.291281592160944,
+        "cash_flow": 2.611497927120432,
+        "reward": 1.2324841940258735
+      },
+      "milp_oracle": {
+        "decision_file": "data/derived/forecast_milp_mpc_v1/decisions_oracle_milp_2025-02-10.json.gz",
+        "decision_sha256": "99d60a77db2a53fa66c7e4bb46d5a7a3c84a10d1728aba8f7f5f7edf2c9009f3",
+        "edge_fallback_steps": 10296,
+        "metrics": {
+          "adjusted_reward": 3.3007302945461188,
+          "cash_flow": 3.631918648559223,
+          "charge_kwh": 37.7619039126964,
+          "curtailed_kwh": 0.0,
+          "decision_mean_ms": 105.9016774308677,
+          "decision_p95_ms": 188.28539998503402,
+          "discharge_kwh": 28.588848041019205,
+          "equivalent_full_cycles": 1.1058458658952601,
+          "export_kwh": 26.341715253540414,
+          "export_revenue": 4.578817642180089,
+          "extreme_interval_net_profit_aud": 0,
+          "final_soc": 0.6926761487785711,
+          "import_at_reserve_kwh": 0.07952606287308457,
+          "import_cost": 0.9468989936208654,
+          "import_due_to_charging_kwh": 2.0133501666493028,
+          "import_kwh": 5.001598058870096,
+          "import_when_discharge_clipped_kwh": 0.0,
+          "import_while_charging_kwh": 2.08669651667599,
+          "import_while_discharging_kwh": 0.0454706838078106,
+          "import_while_holding_kwh": 2.8694308583862953,
+          "max_soc": 1.0,
+          "min_soc": 0.2,
+          "ordinary_interval_net_profit_aud": 2.202476246508263,
+          "reward": 2.2024762465082635,
+          "simulation_runtime_s": 61.00809290003963,
+          "solar_generation_kwh": 75.77899999999998,
+          "solar_self_consumed_kwh": 55.86837955218505,
+          "solar_self_consumption_fraction": 0.7372541146252268,
+          "throughput_kwh": 66.3507519537156,
+          "wear": 1.4294424020509586
+        },
+        "runtime": {
+          "decision_max_s": 0.4162713999976404,
+          "decision_median_s": 0.09504714998183772,
+          "decision_p95_s": 0.18820689999847673,
+          "decision_p99_s": 0.29264925002644304,
+          "decision_total_s": 60.982021799718495,
+          "decisions": 576,
+          "fallback_reasons": {},
+          "fallbacks": 0,
+          "forecast_lookup_median_ms": 0.8988499757833779,
+          "forecast_lookup_total_s": 0.542860799760092,
+          "max_solver_gap_aud": 0.009968329149393274,
+          "missing_incumbents": 0,
+          "model_total_s": 1.3910311997751705,
+          "solver_gap_p95_aud": 0.005852090710825597,
+          "solver_total_s": 57.750189300393686,
+          "timeouts": 0
+        },
+        "trace_file": "data/derived/forecast_milp_mpc_v1/trace_oracle_milp_2025-02-10.npz",
+        "trace_sha256": "60bab3ebb94b7718493deb3679bc0d41f2918b31de31d2796bf03eb5a07e0abc"
+      },
+      "whole_episode_milp_adjusted_aud": 3.4195349716043886
+    },
+    "2025-08-08": {
+      "dp_combined": {
+        "adjusted_reward": -3.8087332299527823,
+        "cash_flow": -0.9118205517153984,
+        "reward": -2.327428208954858
+      },
+      "dp_oracle": {
+        "adjusted_reward": -3.437644710953028,
+        "cash_flow": -0.5506734571550889,
+        "final_soc": 0.24060700154661385,
+        "reward": -1.9591046197687272
+      },
+      "milp_combined": {
+        "adjusted_reward": -3.7843157474049613,
+        "cash_flow": -0.9922483675441343,
+        "reward": -2.384792763774463
+      },
+      "milp_oracle": {
+        "decision_file": "data/derived/forecast_milp_mpc_v1/decisions_oracle_milp_2025-08-08.json.gz",
+        "decision_sha256": "3ae98883f7dceac7e1121da5b57a3d92b116d61d1b2d2752585c668216bfddc8",
+        "edge_fallback_steps": 10296,
+        "metrics": {
+          "adjusted_reward": -3.4389556717020957,
+          "cash_flow": -0.6483090933301037,
+          "charge_kwh": 22.80439544294693,
+          "curtailed_kwh": 0.0,
+          "decision_mean_ms": 146.68941927134762,
+          "decision_p95_ms": 266.9737999676727,
+          "discharge_kwh": 27.627359823295674,
+          "equivalent_full_cycles": 0.8405292544373767,
+          "export_kwh": 1.0609566132255337,
+          "export_revenue": 0.18812667025105073,
+          "extreme_interval_net_profit_aud": 0,
+          "final_soc": 0.2527581425952264,
+          "import_at_reserve_kwh": 0.0891975892032861,
+          "import_cost": 0.8364357635811545,
+          "import_due_to_charging_kwh": 0.012310287288285524,
+          "import_kwh": 3.428793738037581,
+          "import_when_discharge_clipped_kwh": 0.0,
+          "import_while_charging_kwh": 0.06079791816404391,
+          "import_while_discharging_kwh": 1.6190752442450199e-16,
+          "import_while_holding_kwh": 3.3679958198735367,
+          "max_soc": 0.6376442478423641,
+          "min_soc": 0.2,
+          "ordinary_interval_net_profit_aud": -2.0296770844948866,
+          "reward": -2.0296770844948857,
+          "simulation_runtime_s": 84.50189680000767,
+          "solar_generation_kwh": 36.934999999999995,
+          "solar_self_consumed_kwh": 36.43150525084385,
+          "solar_self_consumption_fraction": 0.9863680858492988,
+          "throughput_kwh": 50.431755266242604,
+          "wear": 1.381367991164782
+        },
+        "runtime": {
+          "decision_max_s": 0.3863653000444174,
+          "decision_median_s": 0.13550485001178458,
+          "decision_p95_s": 0.26687162499001715,
+          "decision_p99_s": 0.30835240001033526,
+          "decision_total_s": 84.47478379966924,
+          "decisions": 576,
+          "fallback_reasons": {},
+          "fallbacks": 0,
+          "forecast_lookup_median_ms": 0.9108500089496374,
+          "forecast_lookup_total_s": 0.5439352995017543,
+          "max_solver_gap_aud": 0.009695803312105067,
+          "missing_incumbents": 0,
+          "model_total_s": 1.4285285999649204,
+          "solver_gap_p95_aud": 0.0008190391131228103,
+          "solver_total_s": 81.11222040001303,
+          "timeouts": 0
+        },
+        "trace_file": "data/derived/forecast_milp_mpc_v1/trace_oracle_milp_2025-08-08.npz",
+        "trace_sha256": "3f6828b8a108c0f080fa405cef35b72e93889f6428c8458188791c53aa2a619e"
+      },
+      "whole_episode_milp_adjusted_aud": -3.369449105366828
+    }
+  },
+  "sources": {
+    "budget_sha256": "bf1c3be9b863969aeeda53dff9c99e99d993bb96f832bea08973200f740ae641",
+    "financial_sha256": "faac95ae44070ec32b25a1f941a4a43e6ad9f179d50be988befb45810af78724",
+    "prior_sha256": "d89cc1d10ae098b835c96cf7a75df853041729a78e80442b4732eeb594c3120f",
+    "spec_sha256": "614da4bc59119efa3a2fa1094b8c479ab1a9f037f93532e6a155e2e353fb7156"
+  }
+}

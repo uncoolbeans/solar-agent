@@ -22,6 +22,7 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/forecast_mpc_experiment.py`, `solaralpha/forecast_mpc_report.py`, `solaralpha/forecast_mpc_plots.py` | Offline 144-point forecast-to-MPC financial comparison, report and plots |
 | `solaralpha/terminal_valuation.py`, `solaralpha/dynamic_terminal_experiment.py`, `solaralpha/dynamic_terminal_report.py` | Offline dynamic terminal valuation, matched policy comparison, and plots |
 | `solaralpha/mpc_numerical_audit.py`, `solaralpha/mpc_numerical_report.py` | Bounded same-state forward/backward MPC resolution and MILP diagnostic |
+| `solaralpha/forecast_milp_*.py` | Forecast-driven continuous MILP-MPC, fixed forecast cache, same-state audit, bounded 48-hour financial comparison and plots |
 | `solaralpha/solar_forecasting/` | Offline 144-point modeled solar-proxy baselines, XGBoost V1, evaluation, plots and validated forecast interface |
 | `solaralpha/solar_mpc_experiment.py`, `solaralpha/solar_mpc_report.py`, `solaralpha/solar_mpc_plots.py` | Matched offline solar-forecast-to-MPC financial comparison and figures |
 | `solaralpha/combined_forecasting.py`, `solaralpha/combined_mpc_*.py` | Validated combined forecast input, offline MPC comparison, diagnostics, report and plots |
@@ -327,6 +328,25 @@ The [fixed design](data/REACTIVE_TRADING_EXPERIMENT_SPEC.md) compares a small op
 ```
 
 The scripts checkpoint independently under `data/derived/reactive_trading_v1/`. Matplotlib figures are saved in `plots/reactive_trading_v1/`. The day counterfactual uses re-inferred forecasts from capped historical price features and capped settlement; the full four-episode capped forecast rebuild is deferred.
+
+## Forecast-driven MILP-MPC audit
+
+The [fixed design](data/FORECAST_MILP_MPC_SPEC.md) and [results](data/FORECAST_MILP_MPC_RESULTS.md) compare the unchanged combined DP-MPC with a continuous-action HiGHS controller using exactly the same frozen 144-step price, solar and demand forecasts. The MILP controller acts on only the first planned step and replans from the next decision view; future realised observations enter only the isolated oracle diagnostic. A verified solver failure falls back to the original DP; corrupt forecasts trigger a logged hold. The five-window development financial gate failed, so the combined DP remains provisional and the longer 14-day MILP-controller runs were not launched.
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_experiment prepare
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_experiment sample
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_audit audit
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_audit budget
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_financial windows
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_financial gate
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_financial oracle
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_report
+.\.venv\Scripts\python.exe -m solaralpha.forecast_milp_plots
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+The cache, source hashes, decision logs, result JSON and PNG figures are under `data/derived/forecast_milp_mpc_v1/`. HiGHS is already pinned in `requirements-optimizer.txt`; no new dependency or interpreter change is required. Cached forecast lookups exclude live model inference and market publication delay, so measured decision time is an offline benchmark.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 

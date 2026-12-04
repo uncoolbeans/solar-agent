@@ -35,7 +35,8 @@ class Node:
 
 
 def trace_plan(config, initial_energy, forecast, spacing, terminal, *,
-               normalization=0.0, pruning="original", first_filter=None):
+               normalization=0.0, pruning="original", first_filter=None,
+               extra_requests=()):
     """Mirror the existing forward recurrence, retaining backpointers for audit."""
     if pruning not in ("original", "reward_only", "top2"):
         raise ValueError(pruning)
@@ -49,7 +50,8 @@ def trace_plan(config, initial_energy, forecast, spacing, terminal, *,
     for step, obs in enumerate(forecast):
         next_states = {}
         requests = tuple(dict.fromkeys((0.0, obs.solar_kw - obs.load_kw,
-                                        -config.discharge_kw, config.charge_kw)))
+                                        -config.discharge_kw, config.charge_kw,
+                                        *extra_requests)))
         for group in states.values():
             for old in group:
                 for request in requests:
