@@ -1,0 +1,8 @@
+{
+  "decisions": 96,
+  "episode": "feb",
+  "mean_decision_ms": 111.82869895886445,
+  "note": "Projection from one short sample; preparation, cache loading and machine load may differ",
+  "projected_24_mpc_policy_episodes_h": 3.1002934759936758,
+  "wall_s": 11.072476699977415
+}

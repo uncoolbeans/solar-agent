@@ -19,6 +19,17 @@ EVALUATION_TERMINAL_VALUE = 0.20
 REPLAY_TOLERANCE = 2e-5
 
 
+class NoFeasibleIncumbentError(RuntimeError):
+    """Solver stopped with a bound but no replayable battery schedule."""
+
+    def __init__(self, status, bound, runtime_s, relative_gap):
+        super().__init__(f"HiGHS has no feasible incumbent: {status}")
+        self.status = status
+        self.bound = bound
+        self.runtime_s = runtime_s
+        self.relative_gap = relative_gap
+
+
 @dataclass
 class OptimizerResult:
     actions_kw: list[float]
@@ -61,13 +72,16 @@ def _check_inputs(config, episode):
 
 def optimize_episode(config: Config, episode: list[Observation], *,
                      time_limit_s=300.0, mip_rel_gap=1e-7,
-                     terminal_value_per_kwh=EVALUATION_TERMINAL_VALUE) -> OptimizerResult:
+                     terminal_value_per_kwh=EVALUATION_TERMINAL_VALUE,
+                     objective_mode="adjusted") -> OptimizerResult:
     """Solve the exact, continuous-power simulator dispatch as an offline MILP.
 
     Three binary modes per interval enforce exclusive battery direction, grid
     direction, and forced-only curtailment even with negative tariffs.
     """
     _check_inputs(config, episode)
+    if objective_mode not in ("adjusted", "cash_equal", "net_equal"):
+        raise ValueError("Unknown whole-episode objective")
     if not isfinite(time_limit_s) or time_limit_s <= 0:
         raise ValueError("time_limit_s must be finite and positive")
     if not isfinite(mip_rel_gap) or mip_rel_gap < 0:
@@ -100,9 +114,13 @@ def optimize_episode(config: Config, episode: list[Observation], *,
     upper[offsets["energy"]:offsets["energy"] + n + 1] = config.capacity_kwh
     lower[at("energy", 0)] = initial
     upper[at("energy", 0)] = initial
+    if objective_mode != "adjusted":
+        lower[at("energy", n)] = initial
+        upper[at("energy", n)] = initial
     if not isfinite(terminal_value_per_kwh) or terminal_value_per_kwh < 0:
         raise ValueError("Terminal value must be finite and nonnegative")
-    costs[at("energy", n)] = config.eta_discharge * terminal_value_per_kwh
+    if objective_mode == "adjusted":
+        costs[at("energy", n)] = config.eta_discharge * terminal_value_per_kwh
     for t, obs in enumerate(episode):
         surplus = obs.solar_kw - obs.load_kw
         upper[at("charge", t)] = config.charge_kw
@@ -115,7 +133,8 @@ def optimize_episode(config: Config, episode: list[Observation], *,
         upper[at("curtail", t)] = max(0.0, surplus - config.export_kw)
         for name in ("battery_mode", "import_mode", "curtail_mode"):
             upper[at(name, t)] = 1
-        costs[at("discharge", t)] = -config.dt * config.wear_per_kwh
+        if objective_mode != "cash_equal":
+            costs[at("discharge", t)] = -config.dt * config.wear_per_kwh
         costs[at("import", t)] = -config.dt * obs.buy_price
         costs[at("export", t)] = config.dt * obs.sell_price
 
@@ -176,17 +195,24 @@ def optimize_episode(config: Config, episode: list[Observation], *,
                     len(indices), np.array(starts, dtype=np.int32),
                     np.array(indices, dtype=np.int32), np.array(values)),
           "addRows")
-    check(h.changeObjectiveOffset(-initial * config.eta_discharge
-                                  * terminal_value_per_kwh),
+    offset = (-initial * config.eta_discharge * terminal_value_per_kwh
+              if objective_mode == "adjusted" else 0.0)
+    check(h.changeObjectiveOffset(offset),
           "changeObjectiveOffset")
     h.setMaximize()
     solve_start = perf_counter()
-    check(h.run(), "run")
+    # HiGHS returns kWarning at an ordinary time limit. The model status and
+    # bound still need to be inspected instead of discarding the solve.
+    run_status = h.run()
+    if run_status not in (highspy.HighsStatus.kOk, highspy.HighsStatus.kWarning):
+        raise RuntimeError(f"HiGHS run failed: {run_status}")
     solver_runtime_s = perf_counter() - solve_start
     status = str(h.getModelStatus()).split(".")[-1]
     solution = h.getSolution()
     if not solution.value_valid:
-        raise RuntimeError(f"HiGHS has no feasible incumbent: {status}")
+        info = h.getInfo()
+        raise NoFeasibleIncumbentError(status, info.mip_dual_bound,
+                                       solver_runtime_s, info.mip_gap)
     v = solution.col_value
     actions = [v[at("charge", t)] - v[at("discharge", t)] for t in range(n)]
     position = 0
@@ -200,7 +226,12 @@ def optimize_episode(config: Config, episode: list[Observation], *,
 
     metrics, rows = run_episode(config, episode, controller,
                                 terminal_value_per_kwh=terminal_value_per_kwh)
-    errors = [abs(metrics["adjusted_reward"] - h.getObjectiveValue())]
+    replay_objective = (metrics["adjusted_reward"] if objective_mode == "adjusted"
+                        else metrics["cash_flow"] if objective_mode == "cash_equal"
+                        else metrics["reward"])
+    errors = [abs(replay_objective - h.getObjectiveValue())]
+    if objective_mode != "adjusted":
+        errors.append(abs(metrics["final_soc"] * config.capacity_kwh - initial))
     for t, (_, info, _) in enumerate(rows):
         errors.extend((abs(info["power_kw"] - actions[t]),
                        abs(info["import_kwh"] - v[at("import", t)] * config.dt),

@@ -282,6 +282,36 @@ Run from the project root in the existing pinned environment:
 
 The combined checkpoint and diagnostics are under `data/derived/combined_mpc_v1/`; the independent-noise data and financial results are under `data/derived/demand_noise_v1/`, with its model saved separately. Matplotlib figures are under `plots/combined_mpc_v1/`. The original price, solar, demand and financial artifacts remain frozen.
 
+## Continuous financial development backtest
+
+The [fixed design](data/CONTINUOUS_FINANCIAL_EXPERIMENT_SPEC.md) compares nine matched policies over four 14-day continuous Sydney episodes in February, May, August and November 2025. Battery energy carries across midnight. The same frozen price, solar and demand models, original MPC settings, hypothetical tariff and simulator physics remain in place. The [financial report](data/CONTINUOUS_FINANCIAL_RESULTS.md) puts export receipts, import expense, cash and return after wear ahead of the secondary terminal-adjusted comparison. It also reports a separate causal 48-hour closing extension to equalise stored battery energy. The [starting-energy sensitivity](data/START_ENERGY_SENSITIVITY_SPEC.md) is restricted to two matched 48-hour segments.
+
+Combined solar-hybrid/demand-XGBoost MPC improved net return over provisional by **$3.87** across the two separately started tuning episodes and **$8.49** across the two reused development episodes. With every battery policy physically returned to 15 kWh in the common extension, the corresponding differences were **$3.61** and **$8.54**. These are modeled development outcomes under an illustrative tariff; the original MPC remains provisional pending review. The 14-day November equal-energy MILPs exceeded the solver time budget, while all 12 first-48-hour MILPs certified. See the report for cash, wear, ordinary/spike separation, full solver status, energy and runtime.
+
+The earlier combined-report prose omitted discharge efficiency. The implemented evaluator uses `net + 0.95 × $0.20/kWh × (final − initial stored kWh)`; MPC uses `0.95 × $0.15/kWh × planned ending stored kWh`. The documentation has been corrected without changing earlier numbers. The offline MILP can now also maximise cash or net return subject to final energy equalling initial energy. Those additional objectives do not change its prior default behavior.
+
+Run in the existing pinned environment; the long MPC policies checkpoint independently by episode, and the saved 144-point price forecasts are reused:
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial prepare
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial benchmark
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial run --episode feb
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial run --episode may
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial run --episode aug
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial run --episode nov
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial close
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial merge
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial_milp
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial_milp --short-only
+.\.venv\Scripts\python.exe -m solaralpha.continuous_start_sensitivity
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial_report
+.\.venv\Scripts\python.exe -m solaralpha.continuous_financial_plots
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+Forecast caches, episode checkpoints, compressed traces, solver proofs and daily financial CSV are under `data/derived/continuous_financial_v1/`; Matplotlib figures are in `plots/continuous_financial_v1/`. HiGHS uses the already pinned optional `requirements-optimizer.txt`. These remain development diagnostics using modeled household demand and solar proxy; no held-out summer data or hardware is accessed.
+The MILP runner resumes certified checkpoints. `--short-only` produces certified matching 48-hour opportunity cases; `--retry-uncertified` retries only uncertified cases, retaining their prior attempts.
+
 ## Historical data pipeline (earlier January 2025 smoke test)
 
 The default downloader fetches and processes **only Sydney-local January 2025**. It uses AEMO's December 2024 boundary file and January 2025 NSW1 monthly price/demand file, plus one explicitly pinned Open-Meteo ERA5 hourly response. Existing raw bytes are never overwritten; `data/raw/source_manifest.json` records source URLs, SHA-256 checksums, sizes, and download metadata. Repeated runs verify cached bytes and make no network requests. It uses the standard library plus `tzdata` on Windows for `zoneinfo` daylight-saving rules; install the pinned package with:
