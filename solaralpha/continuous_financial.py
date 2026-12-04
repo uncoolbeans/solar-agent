@@ -47,6 +47,8 @@ INTERNAL_VALUE = .15
 EVALUATION_VALUE = .20
 MPC = ("original","clear_solar","hybrid_solar","demand_xgb",
        "calendar_demand","combined")
+PROVISIONAL_POLICY = "combined"  # User-reviewed promotion; simulation only.
+PERSISTENCE_BENCHMARK_POLICY = "original"
 POLICIES = ("no_battery","decision_self","decision_threshold",*MPC)
 ARRAY_NAMES = ("price","solar_clear","solar_hybrid","demand_xgb","demand_calendar")
 

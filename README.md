@@ -286,7 +286,7 @@ The combined checkpoint and diagnostics are under `data/derived/combined_mpc_v1/
 
 The [fixed design](data/CONTINUOUS_FINANCIAL_EXPERIMENT_SPEC.md) compares nine matched policies over four 14-day continuous Sydney episodes in February, May, August and November 2025. Battery energy carries across midnight. The same frozen price, solar and demand models, original MPC settings, hypothetical tariff and simulator physics remain in place. The [financial report](data/CONTINUOUS_FINANCIAL_RESULTS.md) puts export receipts, import expense, cash and return after wear ahead of the secondary terminal-adjusted comparison. It also reports a separate causal 48-hour closing extension to equalise stored battery energy. The [starting-energy sensitivity](data/START_ENERGY_SENSITIVITY_SPEC.md) is restricted to two matched 48-hour segments.
 
-Combined solar-hybrid/demand-XGBoost MPC improved net return over provisional by **$3.87** across the two separately started tuning episodes and **$8.49** across the two reused development episodes. With every battery policy physically returned to 15 kWh in the common extension, the corresponding differences were **$3.61** and **$8.54**. These are modeled development outcomes under an illustrative tariff; the original MPC remains provisional pending review. The 14-day November equal-energy MILPs exceeded the solver time budget, while all 12 first-48-hour MILPs certified. See the report for cash, wear, ordinary/spike separation, full solver status, energy and runtime.
+Combined solar-hybrid/demand-XGBoost MPC improved net return over the original persistence MPC by **$3.87** across the two separately started tuning episodes and **$8.49** across the two reused development episodes. With every battery policy physically returned to 15 kWh in the common extension, the corresponding differences were **$3.61** and **$8.54**. The user approved promoting the **combined MPC as the provisional simulation controller**; the original remains a frozen benchmark. These are modeled development outcomes under an illustrative tariff, without independent held-out testing. The 14-day November equal-energy MILPs exceeded the solver time budget, while all 12 first-48-hour MILPs certified. See the report for cash, wear, ordinary/spike separation, full solver status, energy and runtime.
 
 The earlier combined-report prose omitted discharge efficiency. The implemented evaluator uses `net + 0.95 × $0.20/kWh × (final − initial stored kWh)`; MPC uses `0.95 × $0.15/kWh × planned ending stored kWh`. The documentation has been corrected without changing earlier numbers. The offline MILP can now also maximise cash or net return subject to final energy equalling initial energy. Those additional objectives do not change its prior default behavior.
 
@@ -311,6 +311,22 @@ Run in the existing pinned environment; the long MPC policies checkpoint indepen
 
 Forecast caches, episode checkpoints, compressed traces, solver proofs and daily financial CSV are under `data/derived/continuous_financial_v1/`; Matplotlib figures are in `plots/continuous_financial_v1/`. HiGHS uses the already pinned optional `requirements-optimizer.txt`. These remain development diagnostics using modeled household demand and solar proxy; no held-out summer data or hardware is accessed.
 The MILP runner resumes certified checkpoints. `--short-only` produces certified matching 48-hour opportunity cases; `--retry-uncertified` retries only uncertified cases, retaining their prior attempts.
+
+## Causal reactive trading diagnostic
+
+The [fixed design](data/REACTIVE_TRADING_EXPERIMENT_SPEC.md) compares a small optional reactive layer with the frozen combined MPC on the same four 14-day development episodes. It evaluates physically feasible charge/discharge alternatives using completed household price, solar and load readings; the hidden current interval still determines settlement. Additional price-signal delays of five and ten minutes test stale information. The original persistence MPC, decision-time threshold and self-consumption policies remain matched benchmarks. The [reactive results](data/REACTIVE_TRADING_RESULTS.md) include equal-energy closing, fixed-action wear sensitivity, the previously studied 26 November observed/capped day and full-16-day offline MILP bounds. The reactive layer is experimental; the combined MPC remains provisional unless the prespecified tuning gate supports promotion.
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.reactive_experiment tuning
+.\.venv\Scripts\python.exe -m solaralpha.reactive_experiment select
+.\.venv\Scripts\python.exe -m solaralpha.reactive_experiment selected
+.\.venv\Scripts\python.exe -m solaralpha.reactive_experiment day
+.\.venv\Scripts\python.exe -m solaralpha.reactive_experiment milp
+.\.venv\Scripts\python.exe -m solaralpha.reactive_report
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+The scripts checkpoint independently under `data/derived/reactive_trading_v1/`. Matplotlib figures are saved in `plots/reactive_trading_v1/`. The day counterfactual uses re-inferred forecasts from capped historical price features and capped settlement; the full four-episode capped forecast rebuild is deferred.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 

@@ -1,0 +1,512 @@
+{
+  "sources": {
+    "combined_results_sha256": "d89cc1d10ae098b835c96cf7a75df853041729a78e80442b4732eeb594c3120f",
+    "spec_sha256": "96d3c95717a7336c4e027d3ca0cbffc883ff7adb4433ab670be1d2c63967f84f"
+  },
+  "spike_day": {
+    "capped_immediate_d0": {
+      "daily": {
+        "2025-11-26": {
+          "cash_aud": 1.9682695737788927,
+          "curtailment_kwh": 0.381453070696395,
+          "end_energy_kwh": 17.99524626710962,
+          "expense_aud": 0.8476304609648131,
+          "exports_kwh": 23.30452248813632,
+          "imports_kwh": 4.6182489596636005,
+          "net_aud": 1.1550895662757448,
+          "receipts_aud": 2.8159000347437058,
+          "start_energy_kwh": 15.0,
+          "wear_aud": 0.813180007503148
+        }
+      },
+      "diagnostics": {
+        "high_current_price_not_yet_signalled": 3,
+        "high_sell_overrides": 0,
+        "high_signal_reserve_or_headroom_limited": 14,
+        "immediate_cash_delta_aud": -0.030875540669054555,
+        "immediate_cash_regret_events": 1,
+        "immediate_net_delta_aud": -0.030875540669054555,
+        "immediate_net_regret_events": 1,
+        "low_buy_overrides": 1,
+        "ordinary_overrides": 1,
+        "overrides": 1,
+        "spike_tagged_overrides": 0
+      },
+      "end_energy_kwh": 17.99524626710962,
+      "extra_price_delay_intervals": 0,
+      "metrics": {
+        "adjusted_reward": 1.7241863570265736,
+        "cash_flow": 1.9682695737788927,
+        "charge_kwh": 21.173500392041106,
+        "curtailed_kwh": 0.381453070696395,
+        "decision_mean_ms": 27.550866320679134,
+        "decision_p95_ms": 147.67310000024736,
+        "discharge_kwh": 16.263600150062953,
+        "equivalent_full_cycles": 0.6239516757017344,
+        "export_kwh": 23.30452248813632,
+        "export_revenue": 2.8159000347437058,
+        "extreme_interval_net_profit_aud": 1.768330515279691,
+        "final_soc": 0.5998415422369874,
+        "import_at_reserve_kwh": 0.0,
+        "import_cost": 0.8476304609648131,
+        "import_due_to_charging_kwh": 0.7291944949287337,
+        "import_holding_above_reserve_kwh": 3.258512726583669,
+        "import_kwh": 4.6182489596636005,
+        "import_when_discharge_clipped_kwh": 0.0,
+        "import_while_charging_kwh": 0.9683229674613916,
+        "import_while_discharging_kwh": 0.39141326561854034,
+        "import_while_holding_kwh": 3.258512726583669,
+        "max_soc": 1.0,
+        "min_soc": 0.35526324067896564,
+        "ordinary_interval_net_profit_aud": -0.6132409490039463,
+        "physically_displaceable_hold_import_kwh": 3.258512726583669,
+        "reward": 1.1550895662757457,
+        "simulation_runtime_s": 7.938737299991772,
+        "solar_generation_kwh": 63.926599999999986,
+        "solar_self_consumed_kwh": 45.712959397564006,
+        "solar_self_consumption_fraction": 0.715085103815376,
+        "throughput_kwh": 37.43710054210406,
+        "wear": 0.813180007503148
+      },
+      "reused_baseline_decisions": 231,
+      "rule": "immediate",
+      "simulation_wall_s": 7.93875080003636,
+      "source_hash": "f08cf350e2dbb6f189c9522ca0a77ddefe7d7378306eb863c8891ff185d701d7",
+      "spot_split": {
+        "ordinary": {
+          "cash_aud": 0.19565471333762613,
+          "intervals": 284,
+          "net_aud": -0.6132409490039463
+        },
+        "spike_tagged": {
+          "cash_aud": 1.7726148604412666,
+          "intervals": 4,
+          "net_aud": 1.768330515279691
+        }
+      },
+      "start_energy_kwh": 15.0,
+      "trace_file": "data/derived/reactive_trading_v1/trace_capped_immediate_d0.npz",
+      "trace_sha256": "8fdc153c2677c877f723b0a7876238c6a2163ce45548efbb6a83bda2f03c6afa"
+    },
+    "capped_immediate_d1": {
+      "daily": {
+        "2025-11-26": {
+          "cash_aud": 2.462999407240546,
+          "curtailment_kwh": 0.41012773965287586,
+          "end_energy_kwh": 17.99524626710962,
+          "expense_aud": 0.8843040426499786,
+          "exports_kwh": 23.275847819179845,
+          "imports_kwh": 4.618248959663601,
+          "net_aud": 1.6498193997373982,
+          "receipts_aud": 3.347303449890525,
+          "start_energy_kwh": 15.0,
+          "wear_aud": 0.813180007503148
+        }
+      },
+      "diagnostics": {
+        "high_current_price_not_yet_signalled": 2,
+        "high_sell_overrides": 2,
+        "high_signal_reserve_or_headroom_limited": 14,
+        "immediate_cash_delta_aud": 0.46385429279260015,
+        "immediate_cash_regret_events": 2,
+        "immediate_net_delta_aud": 0.46385429279260015,
+        "immediate_net_regret_events": 2,
+        "low_buy_overrides": 3,
+        "ordinary_overrides": 5,
+        "overrides": 5,
+        "spike_tagged_overrides": 0
+      },
+      "end_energy_kwh": 17.99524626710962,
+      "extra_price_delay_intervals": 1,
+      "metrics": {
+        "adjusted_reward": 2.218916190488228,
+        "cash_flow": 2.462999407240546,
+        "charge_kwh": 21.173500392041106,
+        "curtailed_kwh": 0.41012773965287586,
+        "decision_mean_ms": 35.19834062414399,
+        "decision_p95_ms": 185.2769999532029,
+        "discharge_kwh": 16.263600150062953,
+        "equivalent_full_cycles": 0.6239516757017344,
+        "export_kwh": 23.275847819179845,
+        "export_revenue": 3.347303449890525,
+        "extreme_interval_net_profit_aud": 1.768330515279691,
+        "final_soc": 0.5998415422369874,
+        "import_at_reserve_kwh": 0.0,
+        "import_cost": 0.8843040426499786,
+        "import_due_to_charging_kwh": 0.7291944949287337,
+        "import_holding_above_reserve_kwh": 3.256448677722356,
+        "import_kwh": 4.618248959663601,
+        "import_when_discharge_clipped_kwh": 0.0,
+        "import_while_charging_kwh": 0.9703870163227046,
+        "import_while_discharging_kwh": 0.39141326561854034,
+        "import_while_holding_kwh": 3.256448677722356,
+        "max_soc": 1.0,
+        "min_soc": 0.35526324067896564,
+        "ordinary_interval_net_profit_aud": -0.11851111554229153,
+        "physically_displaceable_hold_import_kwh": 3.256448677722356,
+        "reward": 1.6498193997374,
+        "simulation_runtime_s": 10.141534299997147,
+        "solar_generation_kwh": 63.926599999999986,
+        "solar_self_consumed_kwh": 45.712959397564006,
+        "solar_self_consumption_fraction": 0.715085103815376,
+        "throughput_kwh": 37.43710054210406,
+        "wear": 0.813180007503148
+      },
+      "reused_baseline_decisions": 229,
+      "rule": "immediate",
+      "simulation_wall_s": 10.14154680003412,
+      "source_hash": "f08cf350e2dbb6f189c9522ca0a77ddefe7d7378306eb863c8891ff185d701d7",
+      "spot_split": {
+        "ordinary": {
+          "cash_aud": 0.6903845467992809,
+          "intervals": 284,
+          "net_aud": -0.11851111554229153
+        },
+        "spike_tagged": {
+          "cash_aud": 1.7726148604412666,
+          "intervals": 4,
+          "net_aud": 1.768330515279691
+        }
+      },
+      "start_energy_kwh": 15.0,
+      "trace_file": "data/derived/reactive_trading_v1/trace_capped_immediate_d1.npz",
+      "trace_sha256": "e28b99781882a82ef9a85ecbf225e7b8610f9e5abd3dacf4e3f353ef4df9b00f"
+    },
+    "capped_immediate_d2": {
+      "daily": {
+        "2025-11-26": {
+          "cash_aud": 2.153164115044448,
+          "curtailment_kwh": 0.4103696646730163,
+          "end_energy_kwh": 18.43384275833769,
+          "expense_aud": 0.9977167038244144,
+          "exports_kwh": 23.098970438555362,
+          "imports_kwh": 4.858280170725928,
+          "net_aud": 1.3608174408746334,
+          "receipts_aud": 3.1508808188688624,
+          "start_energy_kwh": 15.0,
+          "wear_aud": 0.7923466741698146
+        }
+      },
+      "diagnostics": {
+        "high_current_price_not_yet_signalled": 4,
+        "high_sell_overrides": 1,
+        "high_signal_reserve_or_headroom_limited": 14,
+        "immediate_cash_delta_aud": 0.15401900059650078,
+        "immediate_cash_regret_events": 1,
+        "immediate_net_delta_aud": 0.17485233392983413,
+        "immediate_net_regret_events": 1,
+        "low_buy_overrides": 2,
+        "ordinary_overrides": 3,
+        "overrides": 3,
+        "spike_tagged_overrides": 0
+      },
+      "end_energy_kwh": 18.43384275833769,
+      "extra_price_delay_intervals": 2,
+      "metrics": {
+        "adjusted_reward": 2.013247564958795,
+        "cash_flow": 2.153164115044448,
+        "charge_kwh": 21.173500392041106,
+        "curtailed_kwh": 0.4103696646730163,
+        "decision_mean_ms": 35.54084132095644,
+        "decision_p95_ms": 187.06669996026903,
+        "discharge_kwh": 15.846933483396285,
+        "equivalent_full_cycles": 0.6170072312572898,
+        "export_kwh": 23.098970438555362,
+        "export_revenue": 3.1508808188688624,
+        "extreme_interval_net_profit_aud": 1.768330515279691,
+        "final_soc": 0.614461425277923,
+        "import_at_reserve_kwh": 0.0,
+        "import_cost": 0.9977167038244144,
+        "import_due_to_charging_kwh": 0.7291944949287338,
+        "import_holding_above_reserve_kwh": 3.4976411991163268,
+        "import_kwh": 4.858280170725928,
+        "import_when_discharge_clipped_kwh": 0.0,
+        "import_while_charging_kwh": 0.9692257059910607,
+        "import_while_discharging_kwh": 0.39141326561854034,
+        "import_while_holding_kwh": 3.4976411991163268,
+        "max_soc": 1.0,
+        "min_soc": 0.35526324067896564,
+        "ordinary_interval_net_profit_aud": -0.40751307440505763,
+        "physically_displaceable_hold_import_kwh": 3.4976411991163268,
+        "reward": 1.360817440874634,
+        "simulation_runtime_s": 10.240774100006092,
+        "solar_generation_kwh": 63.926599999999986,
+        "solar_self_consumed_kwh": 45.733709397564006,
+        "solar_self_consumption_fraction": 0.7154096948306967,
+        "throughput_kwh": 37.02043387543739,
+        "wear": 0.7923466741698146
+      },
+      "reused_baseline_decisions": 232,
+      "rule": "immediate",
+      "simulation_wall_s": 10.240785000030883,
+      "source_hash": "f08cf350e2dbb6f189c9522ca0a77ddefe7d7378306eb863c8891ff185d701d7",
+      "spot_split": {
+        "ordinary": {
+          "cash_aud": 0.38054925460318145,
+          "intervals": 284,
+          "net_aud": -0.40751307440505763
+        },
+        "spike_tagged": {
+          "cash_aud": 1.7726148604412666,
+          "intervals": 4,
+          "net_aud": 1.768330515279691
+        }
+      },
+      "start_energy_kwh": 15.0,
+      "trace_file": "data/derived/reactive_trading_v1/trace_capped_immediate_d2.npz",
+      "trace_sha256": "1bdb9819c2c1e9f290c770b77ba68e177cc8642d0d356a606d84099111e46c34"
+    },
+    "observed_immediate_d0": {
+      "daily": {
+        "2025-11-26": {
+          "cash_aud": 33.33943673981392,
+          "curtailment_kwh": 0.2600482623218916,
+          "end_energy_kwh": 17.99524626710962,
+          "expense_aud": 0.8273558458404383,
+          "exports_kwh": 23.247446809432113,
+          "imports_kwh": 4.4397684725848885,
+          "net_aud": 32.52625673231077,
+          "receipts_aud": 34.166792585654356,
+          "start_energy_kwh": 15.0,
+          "wear_aud": 0.813180007503148
+        }
+      },
+      "diagnostics": {
+        "high_current_price_not_yet_signalled": 3,
+        "high_sell_overrides": 1,
+        "high_signal_reserve_or_headroom_limited": 14,
+        "immediate_cash_delta_aud": -0.030875540669054555,
+        "immediate_cash_regret_events": 1,
+        "immediate_net_delta_aud": -0.030875540669054555,
+        "immediate_net_regret_events": 1,
+        "low_buy_overrides": 1,
+        "ordinary_overrides": 2,
+        "overrides": 2,
+        "spike_tagged_overrides": 0
+      },
+      "end_energy_kwh": 17.99524626710962,
+      "extra_price_delay_intervals": 0,
+      "metrics": {
+        "adjusted_reward": 33.09535352306164,
+        "cash_flow": 33.33943673981392,
+        "charge_kwh": 21.173500392041113,
+        "curtailed_kwh": 0.2600482623218916,
+        "decision_mean_ms": 30.669455209742107,
+        "decision_p95_ms": 166.57880001002923,
+        "discharge_kwh": 16.263600150062953,
+        "equivalent_full_cycles": 0.6239516757017344,
+        "export_kwh": 23.247446809432113,
+        "export_revenue": 34.166792585654356,
+        "extreme_interval_net_profit_aud": 32.992351260361325,
+        "final_soc": 0.5998415422369874,
+        "import_at_reserve_kwh": 0.0,
+        "import_cost": 0.8273558458404383,
+        "import_due_to_charging_kwh": 0.5507140078500218,
+        "import_holding_above_reserve_kwh": 3.258512726583669,
+        "import_kwh": 4.4397684725848885,
+        "import_when_discharge_clipped_kwh": 0.0,
+        "import_while_charging_kwh": 0.7898424803826796,
+        "import_while_discharging_kwh": 0.39141326561854034,
+        "import_while_holding_kwh": 3.258512726583669,
+        "max_soc": 1.0,
+        "min_soc": 0.35526324067896564,
+        "ordinary_interval_net_profit_aud": -0.46609452805054213,
+        "physically_displaceable_hold_import_kwh": 3.258512726583669,
+        "reward": 32.52625673231081,
+        "simulation_runtime_s": 8.836664700007532,
+        "solar_generation_kwh": 63.926599999999986,
+        "solar_self_consumed_kwh": 45.89143988464272,
+        "solar_self_consumption_fraction": 0.7178770634546923,
+        "throughput_kwh": 37.43710054210406,
+        "wear": 0.813180007503148
+      },
+      "reused_baseline_decisions": 231,
+      "rule": "immediate",
+      "simulation_wall_s": 8.836671800003387,
+      "source_hash": "c142fcd882d7d369b206540b175a7a3feb3487b8a33b42648e51258123999d31",
+      "spot_split": {
+        "ordinary": {
+          "cash_aud": 0.34280113429103026,
+          "intervals": 284,
+          "net_aud": -0.46609452805054213
+        },
+        "spike_tagged": {
+          "cash_aud": 32.9966356055229,
+          "intervals": 4,
+          "net_aud": 32.992351260361325
+        }
+      },
+      "start_energy_kwh": 15.0,
+      "trace_file": "data/derived/reactive_trading_v1/trace_observed_immediate_d0.npz",
+      "trace_sha256": "fd815ff401fe642599a1ed810d26c3d69d6630f7051f6f1ae6d5d0ab053af258"
+    },
+    "observed_immediate_d1": {
+      "daily": {
+        "2025-11-26": {
+          "cash_aud": 33.67792974865782,
+          "curtailment_kwh": 0.3395253235006289,
+          "end_energy_kwh": 17.99524626710962,
+          "expense_aud": 0.871438477054145,
+          "exports_kwh": 23.22854607035665,
+          "imports_kwh": 4.5077420683067455,
+          "net_aud": 32.861326131185045,
+          "receipts_aud": 34.549368225711966,
+          "start_energy_kwh": 15.0,
+          "wear_aud": 0.8166036174727752
+        }
+      },
+      "diagnostics": {
+        "high_current_price_not_yet_signalled": 2,
+        "high_sell_overrides": 4,
+        "high_signal_reserve_or_headroom_limited": 14,
+        "immediate_cash_delta_aud": 0.26127410985357535,
+        "immediate_cash_regret_events": 2,
+        "immediate_net_delta_aud": 0.25785049988394815,
+        "immediate_net_regret_events": 2,
+        "low_buy_overrides": 2,
+        "ordinary_overrides": 6,
+        "overrides": 6,
+        "spike_tagged_overrides": 0
+      },
+      "end_energy_kwh": 17.99524626710962,
+      "extra_price_delay_intervals": 1,
+      "metrics": {
+        "adjusted_reward": 33.4304229219359,
+        "cash_flow": 33.67792974865782,
+        "charge_kwh": 21.249369865052238,
+        "curtailed_kwh": 0.3395253235006289,
+        "decision_mean_ms": 37.98940208212621,
+        "decision_p95_ms": 160.73270002380013,
+        "discharge_kwh": 16.332072349455498,
+        "equivalent_full_cycles": 0.6263573702417955,
+        "export_kwh": 23.22854607035665,
+        "export_revenue": 34.549368225711966,
+        "extreme_interval_net_profit_aud": 32.992351260361325,
+        "final_soc": 0.5998415422369874,
+        "import_at_reserve_kwh": 0.0,
+        "import_cost": 0.871438477054145,
+        "import_due_to_charging_kwh": 0.6186876035718782,
+        "import_holding_above_reserve_kwh": 3.256448677722356,
+        "import_kwh": 4.5077420683067455,
+        "import_when_discharge_clipped_kwh": 0.0,
+        "import_while_charging_kwh": 0.8598801249658492,
+        "import_while_discharging_kwh": 0.39141326561854034,
+        "import_while_holding_kwh": 3.256448677722356,
+        "max_soc": 1.0,
+        "min_soc": 0.35526324067896564,
+        "ordinary_interval_net_profit_aud": -0.13102512917627368,
+        "physically_displaceable_hold_import_kwh": 3.256448677722356,
+        "reward": 32.86132613118507,
+        "simulation_runtime_s": 10.94523479999043,
+        "solar_generation_kwh": 63.926599999999986,
+        "solar_self_consumed_kwh": 45.83086356253945,
+        "solar_self_consumption_fraction": 0.7169294716524804,
+        "throughput_kwh": 37.58144221450773,
+        "wear": 0.8166036174727752
+      },
+      "reused_baseline_decisions": 208,
+      "rule": "immediate",
+      "simulation_wall_s": 10.945244800008368,
+      "source_hash": "c142fcd882d7d369b206540b175a7a3feb3487b8a33b42648e51258123999d31",
+      "spot_split": {
+        "ordinary": {
+          "cash_aud": 0.6812941431349259,
+          "intervals": 284,
+          "net_aud": -0.13102512917627368
+        },
+        "spike_tagged": {
+          "cash_aud": 32.9966356055229,
+          "intervals": 4,
+          "net_aud": 32.992351260361325
+        }
+      },
+      "start_energy_kwh": 15.0,
+      "trace_file": "data/derived/reactive_trading_v1/trace_observed_immediate_d1.npz",
+      "trace_sha256": "f4e23e0d153bc7ec6d542bdc2cb80193ad288a18a70402cdf1bc2a2b1b80c091"
+    },
+    "observed_immediate_d2": {
+      "daily": {
+        "2025-11-26": {
+          "cash_aud": 33.36809445646172,
+          "curtailment_kwh": 0.33976724852076934,
+          "end_energy_kwh": 18.43384275833769,
+          "expense_aud": 0.9848511382285807,
+          "exports_kwh": 23.051668689732168,
+          "imports_kwh": 4.747773279369072,
+          "net_aud": 32.572324172322276,
+          "receipts_aud": 34.3529455946903,
+          "start_energy_kwh": 15.0,
+          "wear_aud": 0.7957702841394418
+        }
+      },
+      "diagnostics": {
+        "high_current_price_not_yet_signalled": 4,
+        "high_sell_overrides": 3,
+        "high_signal_reserve_or_headroom_limited": 14,
+        "immediate_cash_delta_aud": -0.048561182342524045,
+        "immediate_cash_regret_events": 1,
+        "immediate_net_delta_aud": -0.031151458978817825,
+        "immediate_net_regret_events": 1,
+        "low_buy_overrides": 1,
+        "ordinary_overrides": 4,
+        "overrides": 4,
+        "spike_tagged_overrides": 0
+      },
+      "end_energy_kwh": 18.43384275833769,
+      "extra_price_delay_intervals": 2,
+      "metrics": {
+        "adjusted_reward": 33.224754296406466,
+        "cash_flow": 33.36809445646172,
+        "charge_kwh": 21.249369865052238,
+        "curtailed_kwh": 0.33976724852076934,
+        "decision_mean_ms": 37.08710000056372,
+        "decision_p95_ms": 159.34489999199286,
+        "discharge_kwh": 15.915405682788828,
+        "equivalent_full_cycles": 0.6194129257973511,
+        "export_kwh": 23.051668689732168,
+        "export_revenue": 34.3529455946903,
+        "extreme_interval_net_profit_aud": 32.992351260361325,
+        "final_soc": 0.614461425277923,
+        "import_at_reserve_kwh": 0.0,
+        "import_cost": 0.9848511382285807,
+        "import_due_to_charging_kwh": 0.6186876035718784,
+        "import_holding_above_reserve_kwh": 3.4976411991163268,
+        "import_kwh": 4.747773279369072,
+        "import_when_discharge_clipped_kwh": 0.0,
+        "import_while_charging_kwh": 0.8587188146342053,
+        "import_while_discharging_kwh": 0.39141326561854034,
+        "import_while_holding_kwh": 3.4976411991163268,
+        "max_soc": 1.0,
+        "min_soc": 0.35526324067896564,
+        "ordinary_interval_net_profit_aud": -0.42002708803903976,
+        "physically_displaceable_hold_import_kwh": 3.4976411991163268,
+        "reward": 32.572324172322304,
+        "simulation_runtime_s": 10.685070199950133,
+        "solar_generation_kwh": 63.926599999999986,
+        "solar_self_consumed_kwh": 45.85161356253945,
+        "solar_self_consumption_fraction": 0.7172540626678011,
+        "throughput_kwh": 37.16477554784107,
+        "wear": 0.7957702841394418
+      },
+      "reused_baseline_decisions": 209,
+      "rule": "immediate",
+      "simulation_wall_s": 10.685081199975684,
+      "source_hash": "c142fcd882d7d369b206540b175a7a3feb3487b8a33b42648e51258123999d31",
+      "spot_split": {
+        "ordinary": {
+          "cash_aud": 0.3714588509388264,
+          "intervals": 284,
+          "net_aud": -0.42002708803903976
+        },
+        "spike_tagged": {
+          "cash_aud": 32.9966356055229,
+          "intervals": 4,
+          "net_aud": 32.992351260361325
+        }
+      },
+      "start_energy_kwh": 15.0,
+      "trace_file": "data/derived/reactive_trading_v1/trace_observed_immediate_d2.npz",
+      "trace_sha256": "d68c0e74657c6bae0acd7c0a2ca21d3d70398bdd76464cecd7397715c968fc73"
+    }
+  }
+}
