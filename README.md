@@ -29,6 +29,7 @@ Simulation-first solar and battery trading experiments for a Sydney household. T
 | `solaralpha/demand_forecasting/independent_noise.py`, `solaralpha/demand_noise_financial.py` | Separately versioned demand-noise robustness benchmark and matched financial paths |
 | `solaralpha/historical_pipeline.py`, `solaralpha/pipeline_diagnostics.py` | Resumable historical ingestion, validation, and development-week diagnostics |
 | `solaralpha/price_forecasting/` | Offline one-hour and ten-horizon price experiments, baselines, and plots |
+| `solaralpha/price_forecasting/advanced_*.py`, `bayesian_price.py` | Bounded causal feature ablations, probabilistic XGBoost and Bayesian price diagnostics |
 | `solaralpha/fetch_historical_sample.py` | Fetches the fixed historical input snapshots if absent |
 | `tests/` | Standard-library unit tests |
 | `data/`, `plots/` | Historical inputs and generated SVG charts |
@@ -347,6 +348,23 @@ The [fixed design](data/FORECAST_MILP_MPC_SPEC.md) and [results](data/FORECAST_M
 ```
 
 The cache, source hashes, decision logs, result JSON and PNG figures are under `data/derived/forecast_milp_mpc_v1/`. HiGHS is already pinned in `requirements-optimizer.txt`; no new dependency or interpreter change is required. Cached forecast lookups exclude live model inference and market publication delay, so measured decision time is an offline benchmark.
+
+## Advanced price forecasting: four-horizon diagnostic
+
+The [fixed design](data/ADVANCED_PRICE_FORECAST_SPEC.md), [six-feature dictionary](data/ADVANCED_PRICE_FEATURE_DICTIONARY.md) and [results](data/ADVANCED_PRICE_FORECAST_RESULTS.md) document a causal feature ablation, conditional-mean and five-quantile XGBoost, and a conjugate Bayesian price-residual model. They compare four exact offsets (+15, +60, +360 and +715 minutes) with the frozen direct model and simple baselines on matched January–June tuning and reused July–November development decisions. The six new columns live in separately fingerprinted arrays; the original 41-feature files and all financial policies remain intact.
+
+The best new feature set improved four-horizon mean tuning MAE by just **0.062%**. The fixed expansion gate failed, so no new 144-point price model or financial controller comparison was run. The existing combined DP-MPC remains provisional, and financial benefit from these candidate forecasts is **not measured**. The 10–90% quantile intervals undercovered longer-horizon and expensive-price outcomes. All financial returns elsewhere in this repository remain modeled development results under an illustrative tariff, with modeled household demand and solar.
+
+```powershell
+.\.venv\Scripts\python.exe -m solaralpha.price_forecasting.advanced_features
+.\.venv\Scripts\python.exe -m solaralpha.price_forecasting.advanced_price_experiment train
+.\.venv\Scripts\python.exe -m solaralpha.price_forecasting.advanced_price_experiment tune
+.\.venv\Scripts\python.exe -m solaralpha.price_forecasting.advanced_price_experiment evaluate
+.\.venv\Scripts\python.exe -m solaralpha.price_forecasting.advanced_price_experiment baselines
+.\.venv\Scripts\python.exe -m solaralpha.price_forecasting.advanced_price_plots
+```
+
+The commands verify and reuse saved models and fingerprinted inputs. Result JSON is in `data/models/advanced_price_v1/` and figures are in `plots/forecasting/advanced_price_v1/`. The held-out December 2025–February 2026 dataset is untouched.
 
 ## Historical data pipeline (earlier January 2025 smoke test)
 

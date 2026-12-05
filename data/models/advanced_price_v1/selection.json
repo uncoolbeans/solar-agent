@@ -1,0 +1,33 @@
+{
+  "eligible_for_full_144": [],
+  "gate": "mean MAE <= .98 direct with no horizon >1.05 direct; or mean RMSE <= .95 direct and mean MAE <=1.05 direct",
+  "horizons_minutes": [
+    15,
+    60,
+    360,
+    715
+  ],
+  "mean_tune_mae": {
+    "bayesian_frozen": 0.09729291384677699,
+    "bayesian_online": 0.09712254269949624,
+    "demand_state": 0.05843414800107094,
+    "direct": 0.058404423202183656,
+    "full": 0.05836810031096422,
+    "mean": 0.07149721002274295,
+    "price_state": 0.05838505769435081,
+    "quantile_median": 0.05881768496026507
+  },
+  "mean_tune_rmse": {
+    "bayesian_frozen": 0.7365532445544996,
+    "bayesian_online": 0.7353104893743194,
+    "demand_state": 0.5980360199821773,
+    "direct": 0.5980800870966599,
+    "full": 0.5981928208449357,
+    "mean": 0.587358694192335,
+    "price_state": 0.5981246335785075,
+    "quantile_median": 0.6008721127998872
+  },
+  "schema": 1,
+  "selected": null,
+  "tune_scores_sha256": "69c7fc5d61a3f4e9f086cccb60d7ae6f80d1b8631f9d55a8194e16ce0f615ef8"
+}

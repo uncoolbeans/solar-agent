@@ -1,0 +1,77 @@
+{
+  "availability": "latest completed interval [t-5,t), zero additional publication delay assumed",
+  "base_names": [
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "local_month",
+    "local_day_of_month",
+    "local_day_of_year",
+    "is_weekend",
+    "is_dst",
+    "local_fold",
+    "price_lag_5m_aud_per_kwh",
+    "price_lag_15m_aud_per_kwh",
+    "price_lag_30m_aud_per_kwh",
+    "price_lag_60m_aud_per_kwh",
+    "price_lag_180m_aud_per_kwh",
+    "price_lag_360m_aud_per_kwh",
+    "price_lag_720m_aud_per_kwh",
+    "price_lag_1440m_aud_per_kwh",
+    "price_trailing_60m_mean_aud_per_kwh",
+    "price_trailing_60m_std_aud_per_kwh",
+    "price_trailing_60m_min_aud_per_kwh",
+    "price_trailing_60m_max_aud_per_kwh",
+    "price_trailing_360m_mean_aud_per_kwh",
+    "price_trailing_360m_std_aud_per_kwh",
+    "price_trailing_360m_min_aud_per_kwh",
+    "price_trailing_360m_max_aud_per_kwh",
+    "price_trailing_1440m_mean_aud_per_kwh",
+    "price_trailing_1440m_std_aud_per_kwh",
+    "price_trailing_1440m_min_aud_per_kwh",
+    "price_trailing_1440m_max_aud_per_kwh",
+    "price_change_5m_vs_15m_aud_per_kwh",
+    "price_change_5m_vs_60m_aud_per_kwh",
+    "price_change_5m_vs_1440m_aud_per_kwh",
+    "demand_lag_5m_mw",
+    "demand_lag_15m_mw",
+    "demand_lag_60m_mw",
+    "demand_lag_1440m_mw",
+    "demand_change_5m_vs_15m_mw",
+    "demand_change_5m_vs_60m_mw",
+    "price_target_aligned_previous_day_aud_per_kwh",
+    "price_target_aligned_previous_week_aud_per_kwh"
+  ],
+  "base_target_sha256": "8a4afbecdd28009430bbf67cdeb813f2b9060ebedcf64a2b2177ec904cfb861d",
+  "files": {
+    "evaluate": {
+      "origin_sha256": "70ef2ebe905d7a3b4c822b5058aac1ed3f28fd670c2d0ab2d11be06351ffca19",
+      "path": "data/features/advanced_price_v1/evaluate_extra.npy",
+      "rows": 44040,
+      "sha256": "e1434b2bae55347ba1e887713a008b664603f43f4550491cc7f9303570a0a547"
+    },
+    "train": {
+      "origin_sha256": "f4e433269fa4341e8468f9a7ee296ddbe83d55f390b25eaf876b126862496ade",
+      "path": "data/features/advanced_price_v1/train_extra.npy",
+      "rows": 208800,
+      "sha256": "12174dac60a2bda50fff9e5e90eb34b8e92ae2dbc7af1229ada59f923ac8feeb"
+    },
+    "tune": {
+      "origin_sha256": "022a5ce9ddd832dd5bc744ce31065da5468bd2a5c9bbde4faf934bbbf5e1e7a9",
+      "path": "data/features/advanced_price_v1/tune_extra.npy",
+      "rows": 52140,
+      "sha256": "14ab469d6cd7410ba8d39be30b98c2448dcdff4aeec20d1d7d8c30464684e7dc"
+    }
+  },
+  "names": [
+    "negative_fraction_60m",
+    "negative_fraction_360m",
+    "negative_run_360m_steps",
+    "price_abs_change_60m_mean_aud_per_kwh",
+    "demand_trailing_60m_mean_mw",
+    "demand_change_5m_vs_1440m_mw"
+  ],
+  "schema": 1,
+  "source": "completed AEMO-derived NSW1 price and regional demand only"
+}
